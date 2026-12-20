@@ -5,48 +5,34 @@
 .about-me-hero {
   position: relative;
   width: 100%;
-  min-height: 1040px;
-  height: clamp(1020px, 75vw, 1260px);
+  height: clamp(660px, 56vw, 880px);
   overflow: hidden;
-  background-color: #170924;
+  background-color: #160822;
   border-top: 1px solid rgba(240, 195, 239, 0.12);
   border-bottom: 1px solid rgba(240, 195, 239, 0.12);
   display: flex;
   align-items: center;
 }
 
-/* Background Artwork Layer (Anchored to center top with extended wooden floor at bottom) */
-.about-bg-layer {
+/* Soft ambient purple wall depth behind left copy */
+.about-backdrop-ambient {
   position: absolute;
   inset: 0;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center top;
-  z-index: 1;
-}
-
-/* Smooth Vignette on Left for Typography Contrast */
-.about-vignette-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(20, 10, 31, 0.98) 0%,
-    rgba(20, 10, 31, 0.93) 32%,
-    rgba(20, 10, 31, 0.52) 50%,
-    rgba(20, 10, 31, 0.12) 72%,
-    transparent 88%
-  );
+  background:
+    radial-gradient(ellipse 55% 70% at 18% 50%, rgba(78, 28, 108, 0.28) 0%, transparent 70%),
+    linear-gradient(180deg, #12061c 0%, #190927 50%, #110519 100%);
   pointer-events: none;
+  z-index: 1;
 }
 
 /* Master Stage Canvas */
 .about-stage-arena {
   position: relative;
   z-index: 2;
-  width: min(1520px, calc(100% - 70px));
+  width: 100%;
   height: 100%;
-  margin: auto;
+  display: flex;
+  align-items: center;
 }
 
 /* =========================================================================
@@ -54,14 +40,13 @@
    ========================================================================= */
 
 .about-left-col {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  left: clamp(10px, 2.5vw, 40px);
+  position: relative;
+  left: clamp(24px, 5vw, 90px);
   display: flex;
   flex-direction: column;
-  max-width: 510px;
-  z-index: 10;
+  max-width: min(500px, 42vw);
+  z-index: 12;
+  padding-right: 16px;
 }
 
 .about-kicker-row {
@@ -301,55 +286,102 @@
 }
 
 /* =========================================================================
-   RIGHT SIDE: DEDICATED FLOOR STAGE (COMPLETELY BELOW LUFFY ON THE FLOOR)
+   RIGHT SIDE: LUFFY ARTWORK STAGE + LOCKED 5-CARD FLOOR FORMATION
    ========================================================================= */
 
+.about-art-stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  aspect-ratio: 1552 / 1013;
+  max-width: 100%;
+  z-index: 3;
+}
+
+.about-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Seamless edge blend into dark plum background on the left & top/bottom */
+.about-art-edge-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      #160822 0%,
+      rgba(22, 8, 34, 0.94) 14%,
+      rgba(22, 8, 34, 0.55) 30%,
+      rgba(22, 8, 34, 0.14) 46%,
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(18, 6, 28, 0.55) 0%,
+      transparent 10%,
+      transparent 92%,
+      rgba(17, 5, 25, 0.65) 100%
+    );
+  z-index: 2;
+}
+
+/* Anchored strictly on the wooden floor planks between the left & right candle pairs */
 .wooden-floor-stage {
   position: absolute;
-  bottom: 24px;
-  right: clamp(60px, 7vw, 140px);
-  width: clamp(560px, 46vw, 700px);
-  height: 340px;
+  left: 53%;
+  width: 38%;
+  bottom: 1.5%;
+  height: 30%;
   z-index: 15;
+  container-type: inline-size;
 }
 
 /* Floor Ambient Candlelight Aura */
 .floor-ambient-glow {
   position: absolute;
-  bottom: 10px;
-  left: 5%;
-  width: 90%;
-  height: 140px;
+  bottom: 2%;
+  left: 2%;
+  width: 96%;
+  height: 50%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 170, 0, 0.45) 0%, rgba(255, 120, 0, 0.18) 50%, transparent 75%);
-  filter: blur(32px);
+  background: radial-gradient(ellipse at center, rgba(255, 170, 0, 0.42) 0%, rgba(255, 120, 0, 0.16) 52%, transparent 78%);
+  filter: blur(24px);
   pointer-events: none;
   animation: floorCandleGlow 4s ease-in-out infinite alternate;
 }
 
 @keyframes floorCandleGlow {
-  0% { opacity: 0.8; transform: scale(0.97); }
+  0% { opacity: 0.78; transform: scale(0.97); }
   50% { opacity: 1; transform: scale(1.04); }
   100% { opacity: 0.85; transform: scale(1); }
 }
 
-/* 3D Perspective Floor Arena */
+/* Perspective Arena — steeper floor plane angle so cards physically rest flat on the wood */
 .floor-cards-perspective-arena {
   position: relative;
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;
-  perspective: 950px;
-  perspective-origin: 50% 30%;
+  perspective: 680px;
+  perspective-origin: 50% 0%;
 }
 
-/* Individual Floor Tarot Card (Exact Image 1 Dimensions & Border) */
+/* Individual Floor Tarot Card — Hinged from bottom edge onto the table planks */
 .floor-tarot-card {
   position: absolute;
-  width: 136px;
-  height: 182px;
+  width: 22.5%;
+  aspect-ratio: 136 / 182;
   cursor: pointer;
-  transform-style: preserve-3d;
+  transform-origin: center bottom;
   will-change: transform;
 }
 
@@ -359,42 +391,39 @@
   width: 100%;
   height: 100%;
   background: linear-gradient(155deg, #18091f 0%, #2a112f 50%, #120717 100%);
-  border-radius: 10px;
-  padding: 10px 8px;
+  border-radius: clamp(7px, 2cqw, 11px);
+  padding: clamp(6px, 1.5cqw, 10px) clamp(5px, 1.2cqw, 8px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 2.5px solid #ffaa00;
-  box-shadow: 0 0 16px rgba(255, 170, 0, 0.9), 0 0 38px rgba(255, 130, 0, 0.45), inset 0 0 14px rgba(255, 170, 0, 0.3);
+  border: 2px solid #ffaa00;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), 0 0 14px rgba(255, 170, 0, 0.75), 0 0 28px rgba(255, 130, 0, 0.35), inset 0 0 12px rgba(255, 170, 0, 0.25);
   overflow: hidden;
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
   user-select: none;
 }
 
-/* Standing Active State Card */
+/* Standing Active State Card — hinges upright from table without bobbing in mid-air */
 .card-standing .floor-card-inner {
   border-color: #ffd700;
-  box-shadow: 0 0 38px rgba(255, 215, 0, 0.98), 0 0 80px rgba(255, 150, 0, 0.65), inset 0 0 25px rgba(255, 210, 50, 0.5);
-  animation: standingCardHover 2.8s ease-in-out infinite alternate;
-}
-
-@keyframes standingCardHover {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-  100% { transform: translateY(0); }
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.78),
+    0 0 24px rgba(255, 215, 0, 0.92),
+    0 0 48px rgba(255, 150, 0, 0.45),
+    inset 0 0 18px rgba(255, 210, 50, 0.38);
 }
 
 /* Sleeping Position Style */
 .card-sleeping .floor-card-inner {
-  opacity: 0.96;
+  opacity: 0.95;
 }
 
 /* Gold Inset Frame */
 .card-inner-gold {
   position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(255, 215, 80, 0.75);
-  border-radius: 7px;
+  inset: 4px;
+  border: 1px solid rgba(255, 215, 80, 0.7);
+  border-radius: 6px;
   pointer-events: none;
   z-index: 2;
 }
@@ -402,24 +431,24 @@
 /* Filigree Corners */
 .filigree {
   position: absolute;
-  width: 20px;
-  height: 20px;
+  width: clamp(12px, 3.2cqw, 18px);
+  height: clamp(12px, 3.2cqw, 18px);
   z-index: 5;
   pointer-events: none;
 }
-.filigree-tl { top: 6px; left: 6px; }
-.filigree-tr { top: 6px; right: 6px; }
-.filigree-bl { bottom: 6px; left: 6px; }
-.filigree-br { bottom: 6px; right: 6px; }
+.filigree-tl { top: 5px; left: 5px; }
+.filigree-tr { top: 5px; right: 5px; }
+.filigree-bl { bottom: 5px; left: 5px; }
+.filigree-br { bottom: 5px; right: 5px; }
 
-/* Ship Helm Watermark (Behind the Badge - Exact match to Image 1) */
+/* Ship Helm Watermark (Behind the Badge) */
 .card-helm-watermark {
   position: absolute;
-  top: 14px;
+  top: 10%;
   left: 50%;
   transform: translateX(-50%);
-  width: 110px;
-  height: 110px;
+  width: 78%;
+  aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
   opacity: 0.85;
@@ -439,15 +468,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 18px;
-  margin-bottom: 8px;
+  margin-top: 20%;
 }
 
 /* Ambient colored halo behind badge */
 .badge-glow-halo {
   position: absolute;
-  width: 85px;
-  height: 85px;
+  width: 180%;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   pointer-events: none;
   z-index: -1;
@@ -455,9 +483,9 @@
 }
 
 .sw-symbol {
-  width: 48px;
-  height: 48px;
-  border-radius: 11px;
+  width: clamp(28px, 7.6cqw, 44px);
+  height: clamp(28px, 7.6cqw, 44px);
+  border-radius: clamp(6px, 1.8cqw, 10px);
   display: grid;
   place-items: center;
   font-family: 'Space Grotesk', sans-serif;
@@ -469,8 +497,40 @@
   transform: scale(1.08);
 }
 
+.sw-symbol-corel {
+  border-radius: 50%;
+  overflow: hidden;
+  padding: 0;
+}
+
+.sw-corel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+.card-hero-center .floor-card-inner {
+  border-color: #a3e635;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.72),
+    0 0 18px rgba(132, 204, 22, 0.7),
+    0 0 38px rgba(101, 163, 13, 0.35),
+    inset 0 0 14px rgba(163, 230, 53, 0.25);
+}
+
+.card-hero-center.card-standing .floor-card-inner {
+  border-color: #bef264;
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.8),
+    0 0 28px rgba(163, 230, 53, 0.92),
+    0 0 54px rgba(101, 163, 13, 0.5),
+    inset 0 0 18px rgba(190, 242, 100, 0.38);
+}
+
 .sw-adobe-text {
-  font-size: 21px;
+  font-size: clamp(12px, 3.2cqw, 19px);
   font-weight: 800;
   line-height: 1;
 }
@@ -481,190 +541,322 @@
   z-index: 4;
   text-align: center;
   margin-top: auto;
-  padding-bottom: 5px;
+  padding-bottom: 3%;
 }
 
 .card-sw-title {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 11.5px;
+  font-size: clamp(7.5px, 1.95cqw, 11px);
   font-weight: 700;
   color: #ffffff;
-  letter-spacing: 0.3px;
-  margin: 0 0 3px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 12px rgba(255, 190, 40, 0.5);
+  letter-spacing: 0.2px;
+  margin: 0 0 2px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 10px rgba(255, 190, 40, 0.45);
   white-space: nowrap;
 }
 
 .card-sw-cat {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 7.2px;
-  letter-spacing: 1.3px;
+  font-size: clamp(4.8px, 1.25cqw, 6.8px);
+  letter-spacing: 0.9px;
   text-transform: uppercase;
   color: #fde047;
   font-weight: 700;
   display: block;
   opacity: 0.95;
+  white-space: nowrap;
 }
 
-/* Floor Candlelight Shadow & Reflection */
+/* Standing aura subtle overlay */
+.standing-aura-flare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 224, 102, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Tight contact shadow anchoring cards directly onto the wooden planks */
 .card-wooden-reflection {
   position: absolute;
-  left: 6%;
-  width: 88%;
+  left: -4%;
+  width: 108%;
   border-radius: 50%;
   pointer-events: none;
-  transition: all 0.5s ease;
+  transition: all 0.45s ease;
 }
 
 .reflection-sleeping {
-  bottom: -10px;
-  height: 16px;
-  background: radial-gradient(ellipse at center, rgba(255, 170, 0, 0.6) 0%, rgba(255, 120, 0, 0.22) 45%, transparent 75%);
-  filter: blur(6px);
+  bottom: -4px;
+  height: 11px;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, rgba(255, 155, 0, 0.42) 55%, transparent 82%);
+  filter: blur(3.5px);
 }
 
 .reflection-lifted {
-  bottom: -18px;
-  height: 24px;
-  background: radial-gradient(ellipse at center, rgba(255, 215, 30, 0.85) 0%, rgba(255, 140, 0, 0.4) 40%, transparent 80%);
-  filter: blur(10px);
+  bottom: -6px;
+  height: 14px;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.82) 0%, rgba(255, 200, 30, 0.58) 48%, transparent 82%);
+  filter: blur(5px);
 }
 
 /* =========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================= */
 
-@media (max-width: 1024px) {
+@media (max-width: 1180px) {
   .about-me-hero {
-    height: auto;
-    min-height: 980px;
-    padding: 60px 0;
-  }
-
-  .about-vignette-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(20, 10, 31, 0.97) 0%,
-      rgba(20, 10, 31, 0.9) 45%,
-      rgba(20, 10, 31, 0.6) 100%
-    );
+    height: clamp(600px, 60vw, 760px);
   }
 
   .about-left-col {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    max-width: 100%;
-    align-items: center;
-    text-align: center;
-    margin-bottom: 50px;
+    max-width: min(440px, 44vw);
+    left: clamp(20px, 3.5vw, 48px);
   }
 
-  .about-bio {
+  .premium-services-grid {
+    gap: 10px;
+  }
+
+  .skill-subtag {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 1024px) {
+  .about-me-hero {
+    height: auto;
+    min-height: 0;
+    padding: 64px 0 0;
+  }
+
+  .about-stage-arena {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about-left-col {
+    left: auto;
+    max-width: 100%;
+    padding: 0 28px 34px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .about-bio-wrap {
     max-width: 580px;
+  }
+
+  .designer-chips {
+    justify-content: center;
   }
 
   .premium-services-grid {
     justify-content: center;
+    max-width: 520px;
+  }
+
+  .about-art-stage {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1552 / 1013;
+  }
+
+  .about-art-edge-fade {
+    background:
+      linear-gradient(
+        180deg,
+        #160822 0%,
+        rgba(22, 8, 34, 0.35) 14%,
+        transparent 30%,
+        transparent 92%,
+        rgba(17, 5, 25, 0.65) 100%
+      );
   }
 
   .wooden-floor-stage {
-    position: relative;
-    bottom: auto;
-    right: auto;
-    width: 100%;
-    max-width: 580px;
-    margin: 0 auto;
-    height: 280px;
-  }
-
-  .floor-tarot-card {
-    width: 112px;
-    height: 154px;
-  }
-
-  .sw-symbol {
-    width: 40px;
-    height: 40px;
-  }
-
-  .sw-adobe-text {
-    font-size: 17px;
-  }
-
-  .card-helm-watermark {
-    width: 90px;
-    height: 90px;
+    left: 52%;
+    width: 40%;
+    height: 36%;
+    bottom: 2.5%;
   }
 }
 
 @media (max-width: 640px) {
   .about-me-hero {
-    min-height: 920px;
+    padding: 52px 0 36px;
   }
 
-  .about-stage-arena {
-    width: calc(100% - 32px);
+  .about-left-col {
+    padding: 0 18px 24px;
   }
 
   .about-kicker-row {
-    font-size: 10px;
-    letter-spacing: 2.5px;
-    gap: 10px;
+    font-size: 9.5px;
+    letter-spacing: 2.2px;
+    gap: 8px;
+    margin-bottom: 14px;
   }
 
   .about-heading {
-    font-size: 42px;
+    font-size: 40px;
   }
 
   .about-brush-stroke {
-    width: 175px;
+    width: 165px;
+    margin: 0 auto;
   }
 
   .about-bio {
-    font-size: 14px;
-    line-height: 1.75;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  .about-bio-sub {
+    font-size: 12.5px;
   }
 
   .premium-services-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
     width: 100%;
-    max-width: 320px;
+    max-width: 100%;
+  }
+
+  .premium-skill-card {
+    padding: 12px 9px;
+  }
+
+  .skill-icon-jewel {
+    width: 32px;
+    height: 32px;
+  }
+
+  .skill-heading {
+    font-size: 11.5px;
+  }
+
+  .skill-subtag {
+    font-size: 7.5px;
+    margin-left: 0;
+    line-height: 1.3;
+  }
+
+  .skill-title-row {
+    justify-content: center;
+  }
+
+  .gold-bullet {
+    display: none;
+  }
+
+  /* Show clean Luffy artwork cropped neatly toward Luffy, with cards aligned cleanly right below his table */
+  .about-art-stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .about-art-img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 80% 30%;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .about-art-edge-fade {
+    display: none;
   }
 
   .wooden-floor-stage {
-    height: 230px;
-    max-width: 380px;
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    width: calc(100% - 24px);
+    height: auto;
+    margin-top: -18px;
+    padding: 16px 10px 8px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(28, 10, 38, 0.94) 0%, rgba(16, 6, 24, 0.96) 100%);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  .floor-ambient-glow {
+    display: none;
+  }
+
+  .floor-cards-perspective-arena {
+    perspective: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    gap: 10px;
   }
 
   .floor-tarot-card {
-    width: 84px;
-    height: 122px;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100%;
+    max-width: 118px;
+    min-width: 0;
+    transform: none !important;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  /* Put CorelDRAW card dead-center in top hero slot on mobile */
+  .floor-tarot-card.card-hero-center {
+    grid-column: 1 / -1;
+    order: -1;
+    max-width: 132px;
+  }
+
+  .floor-tarot-card.card-standing {
+    transform: translateY(-6px) scale(1.05) !important;
+  }
+
+  .floor-card-inner {
+    border-radius: 10px;
+    padding: 8px 6px;
+  }
+
+  .card-center-symbol {
+    margin-top: 14px;
+    margin-bottom: 6px;
   }
 
   .sw-symbol {
-    width: 32px;
-    height: 32px;
-    border-radius: 7px;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
   }
 
   .sw-adobe-text {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .card-sw-title {
-    font-size: 8px;
+    font-size: 9.5px;
   }
 
   .card-sw-cat {
-    font-size: 5.5px;
-    letter-spacing: 0.8px;
+    font-size: 6px;
+    letter-spacing: 0.6px;
   }
 
-  .card-helm-watermark {
-    width: 70px;
-    height: 70px;
+  .card-wooden-reflection {
+    display: none;
   }
 }

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Palette, Monitor, Layers } from 'lucide-react';
-import bgAboutUs from './assets/iamges/bg about us .png';
+import bgAboutUs from './assets/iamges/bg about us  copy.png';
+import corelLogoImg from './assets/iamges/image copy 4.png';
 import './about.css';
 
 // Pirate Ship Wheel / Helm Watermark SVG (Exact match to Sample Image 1)
@@ -85,54 +86,17 @@ function CornerFiligree({ position = "tl" }) {
   );
 }
 
-// 5 Design Software Cards in Exact Image 1 Formation:
-// Row 1 (Back, 2 Cards): Illustrator (Ai), After Effects (Ae)
-// Row 2 (Front, 3 Cards): Premiere Pro (Pr), Photoshop (Ps - Center), Adobe XD (Xd)
+// 4 Design Software Cards — CorelDRAW centered as the hero card (Ae & Xd removed):
+// Back center: Premiere Pro (Pr)
+// Front arc: Illustrator (Ai), CorelDRAW (Center Hero), Photoshop (Ps)
 const softwareCards = [
   {
     id: 1,
-    name: 'Illustrator',
-    category: 'VECTOR & BRANDING',
-    code: 'Ai',
-    row: 'back',
-    glow: '#f97316',
-    badgeStyle: {
-      background: '#220e02',
-      border: '2px solid #f97316',
-      color: '#fb923c',
-      boxShadow: '0 0 16px rgba(249, 115, 22, 0.75)',
-    },
-    // Back row left (nestled between Pr and Ps)
-    layoutStyle: {
-      left: 'calc(33% - 68px)',
-      top: '10px',
-    },
-  },
-  {
-    id: 2,
-    name: 'After Effects',
-    category: 'MOTION & VFX',
-    code: 'Ae',
-    row: 'back',
-    glow: '#c084fc',
-    badgeStyle: {
-      background: '#160524',
-      border: '2px solid #c084fc',
-      color: '#d8b4fe',
-      boxShadow: '0 0 16px rgba(192, 132, 252, 0.75)',
-    },
-    // Back row right (nestled between Ps and Xd)
-    layoutStyle: {
-      left: 'calc(67% - 68px)',
-      top: '10px',
-    },
-  },
-  {
-    id: 3,
     name: 'Premiere Pro',
     category: 'VIDEO & EDITING',
     code: 'Pr',
-    row: 'front',
+    row: 'back',
+    restTilt: 0,
     glow: '#a855f7',
     badgeStyle: {
       background: '#160829',
@@ -140,10 +104,48 @@ const softwareCards = [
       color: '#c084fc',
       boxShadow: '0 0 16px rgba(168, 85, 247, 0.75)',
     },
-    // Front row left
     layoutStyle: {
-      left: 'calc(15% - 68px)',
-      top: '142px',
+      left: '50%',
+      top: '-10%',
+    },
+  },
+  {
+    id: 2,
+    name: 'Illustrator',
+    category: 'VECTOR & BRANDING',
+    code: 'Ai',
+    row: 'front',
+    restTilt: -4.5,
+    glow: '#f97316',
+    badgeStyle: {
+      background: '#220e02',
+      border: '2px solid #f97316',
+      color: '#fb923c',
+      boxShadow: '0 0 16px rgba(249, 115, 22, 0.75)',
+    },
+    layoutStyle: {
+      left: '16%',
+      top: '30%',
+    },
+  },
+  {
+    id: 3,
+    name: 'CorelDRAW',
+    category: 'PRINT & VECTOR',
+    code: 'Cd',
+    isCorel: true,
+    isHeroCenter: true,
+    row: 'front',
+    restTilt: 0,
+    glow: '#65a30d',
+    badgeStyle: {
+      background: 'transparent',
+      border: 'none',
+      boxShadow: '0 0 22px rgba(132, 204, 22, 0.72)',
+    },
+    layoutStyle: {
+      left: '50%',
+      top: '34%',
     },
   },
   {
@@ -152,6 +154,7 @@ const softwareCards = [
     category: 'PHOTO & DESIGN',
     code: 'Ps',
     row: 'front',
+    restTilt: 4.5,
     glow: '#38bdf8',
     badgeStyle: {
       background: '#031726',
@@ -159,29 +162,9 @@ const softwareCards = [
       color: '#38bdf8',
       boxShadow: '0 0 20px rgba(56, 189, 248, 0.85)',
     },
-    // Front row center
     layoutStyle: {
-      left: 'calc(50% - 68px)',
-      top: '142px',
-    },
-  },
-  {
-    id: 5,
-    name: 'Adobe XD',
-    category: 'UI/UX DESIGN',
-    code: 'Xd',
-    row: 'front',
-    glow: '#f43f5e',
-    badgeStyle: {
-      background: '#28041c',
-      border: '2px solid #f43f5e',
-      color: '#fb7185',
-      boxShadow: '0 0 16px rgba(244, 63, 94, 0.75)',
-    },
-    // Front row right
-    layoutStyle: {
-      left: 'calc(85% - 68px)',
-      top: '142px',
+      left: '84%',
+      top: '30%',
     },
   },
 ];
@@ -212,45 +195,42 @@ const premiumServices = [
 ];
 
 export default function AboutSection() {
-  // -1 means all cards are lying flat on the wooden floor (sleeping)
-  // 0..4 means that specific card is standing up
-  const [standingIdx, setStandingIdx] = useState(0);
+  // -1 means all cards are resting flat on the wooden table
+  // 0..3 means that specific card is standing up
+  const [standingIdx, setStandingIdx] = useState(2); // Start showcasing center CorelDRAW card
+  const [hoveredIdx, setHoveredIdx] = useState(null);
 
-  // Pure automatic sequential standing animation:
-  // Card stands up -> stays for 2.4s -> sits back down onto the floor -> stays down for 700ms -> next card stands up!
+  const activeIdx = hoveredIdx !== null ? hoveredIdx : standingIdx;
+
+  // Automatic sequential standing animation (pauses while hovering a card)
   useEffect(() => {
-    let cardIndex = 0;
-    let isStanding = true;
+    if (hoveredIdx !== null) return undefined;
+
+    let cardIndex = standingIdx >= 0 ? standingIdx : 0;
+    let isStanding = standingIdx >= 0;
     let timerId;
 
     const tick = () => {
       if (isStanding) {
-        // It was standing; now make it sit back down on the floor!
         setStandingIdx(-1);
         isStanding = false;
-        timerId = setTimeout(tick, 700); // 700ms to complete sitting down
+        timerId = setTimeout(tick, 620);
       } else {
-        // It has sat down; advance to the NEXT card and make it stand up!
         cardIndex = (cardIndex + 1) % softwareCards.length;
         setStandingIdx(cardIndex);
         isStanding = true;
-        timerId = setTimeout(tick, 2400); // stays standing for 2.4s
+        timerId = setTimeout(tick, 2400);
       }
     };
 
     timerId = setTimeout(tick, 2400);
     return () => clearTimeout(timerId);
-  }, []);
+  }, [hoveredIdx]);
 
   return (
     <section className="about-me-hero" id="about">
-      {/* Background artwork: Luffy, candles, lantern, dark purple wall and wooden floor */}
-      <div
-        className="about-bg-layer"
-        style={{ backgroundImage: `url("${bgAboutUs}")` }}
-      >
-        <div className="about-vignette-overlay" />
-      </div>
+      {/* Subtle dark ambient vignette backing */}
+      <div className="about-backdrop-ambient" aria-hidden="true" />
 
       <div className="about-stage-arena">
         {/* Left Column: UI Text & Premium Feature Cards */}
@@ -365,106 +345,126 @@ export default function AboutSection() {
           </motion.div>
         </div>
 
-        {/* Dedicated Floor Stage: 5 Cards in Exact Image 1 Arrangement */}
-        <motion.div
-          className="wooden-floor-stage"
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {/* Candlelight floor reflection aura */}
-          <div className="floor-ambient-glow" />
+        {/* Clean Luffy Artwork Stage (Locks the 5 tarot cards directly in front of Luffy on EVERY screen size) */}
+        <div className="about-art-stage">
+          <img
+            src={bgAboutUs}
+            alt="Luffy sitting at candlelit wooden table"
+            className="about-art-img"
+            draggable={false}
+          />
+          <div className="about-art-edge-fade" aria-hidden="true" />
 
-          {/* 3D Perspective Arena for the 5 Floor Cards */}
-          <div className="floor-cards-perspective-arena">
-            {softwareCards.map((sw, idx) => {
-              const isStanding = standingIdx === idx;
-              const isBackRow = sw.row === 'back';
-              const baseScale = isBackRow ? 0.90 : 1.0;
+          {/* Dedicated Floor Stage: 5 Cards Nestled Directly in Front of Luffy Between the Candles */}
+          <motion.div
+            className="wooden-floor-stage"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {/* Candlelight floor reflection aura */}
+            <div className="floor-ambient-glow" />
 
-              return (
-                <motion.div
-                  key={sw.id}
-                  className={`floor-tarot-card ${isStanding ? 'card-standing' : 'card-sleeping'}`}
-                  style={sw.layoutStyle}
-                  onClick={() => setStandingIdx(idx)}
-                  animate={
-                    isStanding
-                      ? {
-                        y: -46,                   // Smoothly lifts up into standing position
-                        rotateX: 0,               // Stands upright facing the user
-                        rotateZ: 0,               // Parallel and clean
-                        scale: isBackRow ? 1.08 : 1.22,
-                        zIndex: 40,
-                      }
-                      : {
-                        y: 0,                     // Sitting flat down on the wooden floor
-                        rotateX: 48,              // Consistent 3D floor perspective angle
-                        rotateZ: 0,               // Straight edges parallel to each other!
-                        scale: baseScale,
-                        zIndex: isBackRow ? 6 : 14,
-                      }
-                  }
-                  transition={{
-                    duration: 0.75,
-                    ease: [0.25, 1, 0.4, 1],
-                  }}
-                >
-                  <div className="floor-card-inner">
-                    {/* Glowing golden outer & inner border */}
-                    <div className="card-outer-gold" />
-                    <div className="card-inner-gold" />
+            {/* Perspective Arena (strict z-index stacking prevents 3D plane slicing) */}
+            <div className="floor-cards-perspective-arena">
+              {softwareCards.map((sw, idx) => {
+                const isStanding = activeIdx === idx;
+                const isBackRow = sw.row === 'back';
+                const baseScale = isBackRow ? 0.86 : 0.98;
 
-                    {/* Ornate corner filigrees (Exact Image 1 scrollwork) */}
-                    <CornerFiligree position="tl" />
-                    <CornerFiligree position="tr" />
-                    <CornerFiligree position="bl" />
-                    <CornerFiligree position="br" />
+                return (
+                  <motion.div
+                    key={sw.id}
+                    className={`floor-tarot-card ${isStanding ? 'card-standing' : 'card-sleeping'} ${sw.isHeroCenter ? 'card-hero-center' : ''}`}
+                    style={{
+                      ...sw.layoutStyle,
+                      zIndex: isStanding ? 40 : isBackRow ? 8 : sw.isHeroCenter ? 22 : 16,
+                    }}
+                    onClick={() => setStandingIdx(idx)}
+                    onMouseEnter={() => setHoveredIdx(idx)}
+                    onMouseLeave={() => setHoveredIdx(null)}
+                    animate={
+                      isStanding
+                        ? {
+                          x: '-50%',
+                          y: -4,
+                          rotateX: 16,
+                          rotateZ: 0,
+                          scale: isBackRow ? 0.98 : 1.07,
+                        }
+                        : {
+                          x: '-50%',
+                          y: 0,
+                          rotateX: 58,
+                          rotateZ: sw.restTilt,
+                          scale: baseScale,
+                        }
+                    }
+                    transition={{
+                      duration: 0.58,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <div className="floor-card-inner">
+                      <div className="card-outer-gold" />
+                      <div className="card-inner-gold" />
 
-                    {/* Pirate Ship Helm / Steering Wheel Watermark (behind the badge) */}
-                    <div className="card-helm-watermark">
-                      <ShipHelmWatermark className="helm-svg" />
-                    </div>
+                      <CornerFiligree position="tl" />
+                      <CornerFiligree position="tr" />
+                      <CornerFiligree position="bl" />
+                      <CornerFiligree position="br" />
 
-                    {/* Center Artwork: Software Symbol Badge & Ambient Glow */}
-                    <div className="card-center-symbol">
-                      {/* Ambient color halo */}
-                      <div
-                        className="badge-glow-halo"
-                        style={{
-                          background: `radial-gradient(circle, ${sw.glow}66 0%, transparent 70%)`,
-                        }}
-                      />
-                      <div className="sw-symbol" style={sw.badgeStyle}>
-                        <span className="sw-adobe-text">{sw.code}</span>
+                      <div className="card-helm-watermark">
+                        <ShipHelmWatermark className="helm-svg" />
                       </div>
+
+                      <div className="card-center-symbol">
+                        <div
+                          className="badge-glow-halo"
+                          style={{
+                            background: `radial-gradient(circle, ${sw.glow}66 0%, transparent 70%)`,
+                          }}
+                        />
+                        <div
+                          className={`sw-symbol ${sw.isCorel ? 'sw-symbol-corel' : ''}`}
+                          style={sw.badgeStyle}
+                        >
+                          {sw.isCorel ? (
+                            <img
+                              src={corelLogoImg}
+                              alt="CorelDRAW"
+                              className="sw-corel-img"
+                              draggable={false}
+                            />
+                          ) : (
+                            <span className="sw-adobe-text">{sw.code}</span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="card-bottom-info">
+                        <h4 className="card-sw-title">{sw.name}</h4>
+                        <span className="card-sw-cat">{sw.category}</span>
+                      </div>
+
+                      {isStanding && (
+                        <motion.div
+                          className="standing-aura-flare"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.35 }}
+                        />
+                      )}
                     </div>
 
-                    {/* Card Bottom: Software Name & Specialty */}
-                    <div className="card-bottom-info">
-                      <h4 className="card-sw-title">{sw.name}</h4>
-                      <span className="card-sw-cat">{sw.category}</span>
-                    </div>
-
-                    {/* Standing State Highlight Burst */}
-                    {isStanding && (
-                      <motion.div
-                        className="standing-aura-flare"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.4 }}
-                      />
-                    )}
-                  </div>
-
-                  {/* Floor Candlelight Shadow & Golden Reflection */}
-                  <div className={`card-wooden-reflection ${isStanding ? 'reflection-lifted' : 'reflection-sleeping'}`} />
-                </motion.div>
-              );
-            })}
-          </div>
-        </motion.div>
+                    <div className={`card-wooden-reflection ${isStanding ? 'reflection-lifted' : 'reflection-sleeping'}`} />
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

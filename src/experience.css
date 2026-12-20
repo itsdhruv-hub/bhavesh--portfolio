@@ -618,42 +618,93 @@
 
 @media (max-width: 650px) {
   .skills-showcase-section {
-    padding: 70px 0 85px;
+    padding: 64px 0 76px;
     min-height: auto;
   }
 
   .skills-content-container {
-    width: calc(100% - 32px);
-    gap: 45px;
+    width: calc(100% - 28px);
+    gap: 40px;
+  }
+
+  .skills-kicker-row {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skills-kicker-text,
+  .skills-kicker-sub {
+    font-size: 9.5px;
+    letter-spacing: 2px;
   }
 
   .heading-line-1 {
-    font-size: 42px;
+    font-size: clamp(34px, 10vw, 42px);
   }
 
   .heading-line-2 {
-    font-size: 50px;
+    font-size: clamp(40px, 12vw, 50px);
   }
 
   .skills-lead-desc {
     font-size: 13.5px;
+    margin-bottom: 24px;
   }
 
-  .skill-card-glass {
-    padding: 12px 14px;
+  .skills-carousel-3d-wrapper {
+    width: 100%;
+    flex-direction: column-reverse;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .skills-nav-controls {
+    flex-direction: row;
     gap: 12px;
   }
 
+  .skills-step-dots {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 4px;
+  }
+
+  .step-dot.active {
+    height: 5px;
+    width: 18px;
+  }
+
+  .skills-cards-stage {
+    min-height: 245px;
+    max-width: 100%;
+  }
+
+  .skill-card-glass {
+    padding: 12px 13px;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .skill-icon-container {
+    width: 38px;
+    height: 38px;
+  }
+
   .skill-card-title {
-    font-size: 14px;
+    font-size: 13.5px;
   }
 
   .skill-card-desc {
     font-size: 10.5px;
   }
 
+  .skill-tag-pill {
+    display: none;
+  }
+
   .tablet-frame {
-    width: 290px;
-    height: 380px;
+    width: min(300px, calc(100vw - 44px));
+    height: min(390px, calc((100vw - 44px) * 1.3));
   }
 }

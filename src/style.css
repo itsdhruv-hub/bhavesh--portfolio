@@ -201,15 +201,199 @@
 @media (max-width: 650px) {
   .header-right-actions {
     margin-left: auto;
-    margin-right: 10px;
-    gap: 8px;
+    margin-right: 6px;
+    gap: 6px;
   }
   .mode-switch-simple-btn {
-    padding: 7px 11px;
+    padding: 7px 10px;
     font-size: 10px;
+    white-space: nowrap;
   }
   .header-cta {
     display: none;
+  }
+  .nav {
+    z-index: 40;
+    background: rgba(24, 12, 38, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+  }
+  .nav a {
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  .brand-logo-img {
+    height: 36px;
+    max-width: 130px;
+  }
+  .contact {
+    padding-top: 72px;
+    padding-bottom: 52px;
+  }
+  .contact-content {
+    gap: 16px;
+    align-items: flex-end;
+  }
+  .contact-email {
+    display: inline-block;
+    max-width: 100%;
+    word-break: break-all;
+    font-size: clamp(16px, 5vw, 22px);
+  }
+  .contact-bottom {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 48px;
+  }
+  .footer {
+    justify-content: center;
+    text-align: center;
+    gap: 14px 20px;
+  }
+  .footer > span {
+    text-align: center;
+  }
+}
+
+/* Anime Portfolio Contact Cards & Social Pills */
+.anime-contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.anime-ct-chip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(243, 160, 208, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.28s ease;
+}
+
+.anime-ct-chip:hover {
+  transform: translateY(-4px);
+  border-color: var(--pink);
+  background: rgba(243, 160, 208, 0.09);
+  box-shadow: 0 14px 30px rgba(243, 160, 208, 0.16);
+}
+
+.anime-ct-wa:hover {
+  border-color: #34d399;
+  background: rgba(37, 211, 102, 0.1);
+  box-shadow: 0 14px 30px rgba(37, 211, 102, 0.18);
+}
+
+.anime-ct-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(243, 160, 208, 0.14);
+  border: 1px solid rgba(243, 160, 208, 0.28);
+  color: var(--pink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.anime-ct-wa .anime-ct-icon {
+  background: rgba(37, 211, 102, 0.16);
+  border-color: rgba(52, 211, 153, 0.38);
+  color: #4ade80;
+}
+
+.anime-ct-chip div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.anime-ct-chip small {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #a99bb7;
+}
+
+.anime-ct-chip strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #f7efff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.anime-social-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.anime-soc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(242, 222, 255, 0.18);
+  color: #f7efff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.anime-soc-pill small {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px;
+  color: #b7a9c1;
+  font-weight: 400;
+}
+
+.anime-soc-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--pink);
+  background: rgba(243, 160, 208, 0.12);
+  color: #ffffff;
+}
+
+.anime-soc-pill:hover svg:last-child {
+  color: var(--pink);
+}
+
+@media (max-width: 900px) {
+  .anime-contact-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .anime-ct-chip {
+    padding: 13px 15px;
+  }
+  .anime-ct-chip strong {
+    font-size: 14px;
+  }
+  .anime-social-strip {
+    flex-direction: column;
+  }
+  .anime-soc-pill {
+    justify-content: space-between;
+  }
+  .anime-soc-pill small {
+    margin-left: auto;
+    margin-right: 4px;
   }
 }
 

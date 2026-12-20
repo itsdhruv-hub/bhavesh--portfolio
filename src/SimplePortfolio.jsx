@@ -1,22 +1,22 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Mail,
   Layers,
   User,
   GraduationCap,
-  Send,
-  Phone,
-  Globe,
+  X,
+  Sparkles,
 } from 'lucide-react';
 import SelectedProjectsSection from './SelectedProjectsSection';
 import SkillsSection from './SkillsSection';
 import ContactSection from './ContactSection';
 import heroBannerImg from './assets/iamges/image copy 3.png';
 import aboutBgImg from './assets/iamges/background.png';
+import animeThumbImg from './assets/iamges/bg about us  copy.png';
+import corelLogoImg from './assets/iamges/image copy 4.png';
 import './simple.css';
 
 const SLIDES = [
@@ -29,19 +29,19 @@ const SLIDES = [
 
 const EXPERIENCE_LIST = [
   {
-    role: 'Graphics & UI/UX Designer',
-    org: 'Freelance / Independent',
-    period: '2021 – Present',
+    role: 'Graphic Designer',
+    org: 'Branding, Print, Packaging & Motion',
+    period: '3+ Years Experience',
   },
   {
-    role: 'UI & Web Designer',
-    org: 'Techno Mantra',
-    period: '2019 – 2021',
+    role: 'CNC Machine Operator',
+    org: 'Precision Production & Technical Workflow',
+    period: '2 Years Experience',
   },
   {
-    role: 'Graphic Designer (Intern)',
-    org: 'Creative Studio',
-    period: '2018 – 2019',
+    role: 'Amazon Profile Handler',
+    org: 'Listings, Visuals & Storefront Management',
+    period: 'Active Role',
   },
 ];
 
@@ -64,33 +64,67 @@ const EDUCATION_LIST = [
 ];
 
 const SOFTWARES = [
-  { id: 'figma', label: 'Figma', type: 'figma' },
-  { id: 'ps', label: 'Photoshop', code: 'Ps', bg: '#001e36', fg: '#31a8ff', border: '#001e36' },
-  { id: 'ai', label: 'Illustrator', code: 'Ai', bg: '#330000', fg: '#ff9a00', border: '#ff9a00' },
-  { id: 'xd', label: 'Adobe XD', code: 'Xd', bg: '#470137', fg: '#ff61f6', border: '#470137' },
-  { id: 'id', label: 'InDesign', code: 'Id', bg: '#49021f', fg: '#ff3366', border: '#49021f' },
-  { id: 'ae', label: 'After Effects', code: 'Ae', bg: '#00005b', fg: '#9999ff', border: '#00005b' },
+  { id: 'figma', label: 'Figma', type: 'figma', glow: 'rgba(162, 89, 255, 0.36)' },
+  { id: 'ps', label: 'Photoshop', code: 'Ps', bg: '#001e36', fg: '#31a8ff', border: '#001e36', glow: 'rgba(49, 168, 255, 0.4)' },
+  { id: 'ai', label: 'Illustrator', code: 'Ai', bg: '#330000', fg: '#ff9a00', border: '#ff9a00', glow: 'rgba(255, 154, 0, 0.4)' },
+  { id: 'ae', label: 'After Effects', code: 'Ae', bg: '#00005b', fg: '#9999ff', border: '#00005b', glow: 'rgba(153, 153, 255, 0.4)' },
+  { id: 'corel', label: 'CorelDRAW', type: 'corel', glow: 'rgba(101, 163, 13, 0.4)' },
 ];
 
 export default function SimplePortfolio({ onSwitchToAnimated }) {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [slideDir, setSlideDir] = useState('next');
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [showAnimePopup, setShowAnimePopup] = useState(false);
+  const [popupDismissed, setPopupDismissed] = useState(false);
   const lockRef = useRef(false);
   const viewportRef = useRef(null);
+  const resumeCardRef = useRef(null);
   const touchStartRef = useRef({ x: 0, y: 0 });
+
+  // Drop down the unique Anime Portfolio invite shortly after opening
+  useEffect(() => {
+    if (popupDismissed) return undefined;
+    const timer = setTimeout(() => {
+      setShowAnimePopup(true);
+    }, 1050);
+    return () => clearTimeout(timer);
+  }, [popupDismissed]);
+
+  const dismissAnimePopup = useCallback(() => {
+    setShowAnimePopup(false);
+    setPopupDismissed(true);
+  }, []);
+
+  const handleOpenAnimated = useCallback(() => {
+    setShowAnimePopup(false);
+    setPopupDismissed(true);
+    onSwitchToAnimated();
+  }, [onSwitchToAnimated]);
 
   const goToSlide = useCallback((idx) => {
     const clamped = Math.max(0, Math.min(SLIDES.length - 1, idx));
-    setActiveSlide(clamped);
+    setActiveSlide((prev) => {
+      if (prev === clamped) return prev;
+      setSlideDir(clamped > prev ? 'next' : 'prev');
+      return clamped;
+    });
   }, []);
 
   const stepSlide = useCallback((delta) => {
-    if (lockRef.current) return;
+    if (lockRef.current || isLightboxOpen) return;
     lockRef.current = true;
-    setActiveSlide((prev) => Math.max(0, Math.min(SLIDES.length - 1, prev + delta)));
+    setActiveSlide((prev) => {
+      const next = Math.max(0, Math.min(SLIDES.length - 1, prev + delta));
+      if (next !== prev) {
+        setSlideDir(next > prev ? 'next' : 'prev');
+      }
+      return next;
+    });
     setTimeout(() => {
       lockRef.current = false;
-    }, 680);
-  }, []);
+    }, 760);
+  }, [isLightboxOpen]);
 
   // Subtle GPU-only ambient cursor light (--mx, --my) without re-renders
   const handlePointerMove = useCallback((e) => {
@@ -102,9 +136,21 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
     viewportRef.current.style.setProperty('--my', `${my.toFixed(2)}%`);
   }, []);
 
-  // Mouse wheel / trackpad: vertical or horizontal scroll moves slides Right <-> Left
+  // Interactive golden spotlight inside the white resume card (zero re-renders)
+  const handleResumeCardMove = useCallback((e) => {
+    const el = resumeCardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const cx = ((e.clientX - rect.left) / rect.width) * 100;
+    const cy = ((e.clientY - rect.top) / rect.height) * 100;
+    el.style.setProperty('--cx', `${cx.toFixed(1)}%`);
+    el.style.setProperty('--cy', `${cy.toFixed(1)}%`);
+  }, []);
+
+  // Mouse wheel / trackpad: vertical or horizontal scroll moves slides Right <-> Left (desktop only)
   useEffect(() => {
     const handleWheel = (e) => {
+      if (window.innerWidth <= 900 || isLightboxOpen) return;
       const dominantDelta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       if (Math.abs(dominantDelta) < 12) return;
       e.preventDefault();
@@ -113,11 +159,12 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
 
     window.addEventListener('wheel', handleWheel, { passive: false });
     return () => window.removeEventListener('wheel', handleWheel);
-  }, [stepSlide]);
+  }, [stepSlide, isLightboxOpen]);
 
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
+      if (isLightboxOpen) return;
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') {
         e.preventDefault();
         stepSlide(1);
@@ -128,10 +175,11 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [stepSlide]);
+  }, [stepSlide, isLightboxOpen]);
 
   // Touch swipe support
   const handleTouchStart = (e) => {
+    if (isLightboxOpen) return;
     touchStartRef.current = {
       x: e.touches[0].clientX,
       y: e.touches[0].clientY,
@@ -139,8 +187,16 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
   };
 
   const handleTouchEnd = (e) => {
+    if (isLightboxOpen) return;
     const dx = touchStartRef.current.x - e.changedTouches[0].clientX;
     const dy = touchStartRef.current.y - e.changedTouches[0].clientY;
+    // On mobile/tablet, only horizontal swipes switch slides so vertical scrolling inside slides works smoothly
+    if (window.innerWidth <= 900) {
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        stepSlide(dx > 0 ? 1 : -1);
+      }
+      return;
+    }
     const dominant = Math.abs(dx) > Math.abs(dy) ? dx : dy;
     if (Math.abs(dominant) > 45) {
       stepSlide(dominant > 0 ? 1 : -1);
@@ -193,9 +249,13 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
         </nav>
 
         <div className="sp-header-actions">
-          <button className="sp-animated-btn" onClick={onSwitchToAnimated}>
+          <button
+            className={`sp-animated-btn ${showAnimePopup ? 'is-highlighted' : ''}`}
+            onClick={handleOpenAnimated}
+          >
             <span className="sp-animated-dot" />
-            <span>See Animated Portfolio</span>
+            <span className="sp-animated-label-full">See Animated Portfolio</span>
+            <span className="sp-animated-label-short">Animated</span>
             <span className="sp-animated-arrow" aria-hidden="true">
               <ArrowRight size={13} strokeWidth={2.4} />
             </span>
@@ -210,8 +270,80 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
         />
       </header>
 
-      {/* Layered Depth Stage (replaces flat horizontal sidecard slider) */}
-      <div className="sp-deck">
+      {/* Unique Animated Top Drop-Down Invite for Anime / Animated Portfolio */}
+      <AnimatePresence>
+        {showAnimePopup && (
+          <motion.aside
+            className="sp-anime-drop"
+            role="dialog"
+            aria-label="Anime Portfolio Invitation"
+            initial={{ opacity: 0, y: -48, scale: 0.88, rotate: -1.5 }}
+            animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+            exit={{ opacity: 0, y: -36, scale: 0.9, rotate: 1 }}
+            transition={{ type: 'spring', stiffness: 290, damping: 22, mass: 0.85 }}
+          >
+            {/* Tether line linking popup up to the header toggle button */}
+            <motion.span
+              className="sp-anime-drop-tether"
+              aria-hidden="true"
+              initial={{ scaleY: 0 }}
+              animate={{ scaleY: 1 }}
+              exit={{ scaleY: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            />
+
+            <span className="sp-anime-drop-beacon" aria-hidden="true" />
+
+            <button
+              type="button"
+              className="sp-anime-drop-close"
+              onClick={dismissAnimePopup}
+              aria-label="Close Anime Portfolio popup"
+              title="Dismiss"
+            >
+              <X size={14} strokeWidth={2.4} />
+            </button>
+
+            <div className="sp-anime-drop-body">
+              <div className="sp-anime-drop-thumb">
+                <img src={animeThumbImg} alt="Anime Portfolio preview" />
+                <span className="sp-anime-drop-spark" aria-hidden="true">
+                  <Sparkles size={10} strokeWidth={2.5} />
+                </span>
+              </div>
+
+              <div className="sp-anime-drop-copy">
+                <span className="sp-anime-drop-kicker">INTERACTIVE EDITION</span>
+                <h3 className="sp-anime-drop-title">Try the Anime Portfolio</h3>
+                <p className="sp-anime-drop-text">
+                  Dark 3D theme, soundtrack &amp; motion cards.
+                </p>
+              </div>
+            </div>
+
+            <div className="sp-anime-drop-actions">
+              <button
+                type="button"
+                className="sp-anime-drop-cta"
+                onClick={handleOpenAnimated}
+              >
+                <span>Check It Out</span>
+                <ArrowRight size={14} strokeWidth={2.4} />
+              </button>
+              <button
+                type="button"
+                className="sp-anime-drop-cancel"
+                onClick={dismissAnimePopup}
+              >
+                Not now
+              </button>
+            </div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
+
+      {/* Element-by-Element Slide & Fade Stage */}
+      <div className="sp-deck" data-dir={slideDir}>
         {/* SLIDE 01: HERO BANNER */}
         <section
           className={`sp-slide sp-slide-hero ${getSlideStateClass(0)}`}
@@ -242,41 +374,17 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
           </div>
         </section>
 
-        {/* SLIDE 02: ABOUT (Left ID Card background.png + Right Resume Card Design) */}
+        {/* SLIDE 02: ABOUT (Clean Light Full background.png with Soft Fade, No Extra Shapes) */}
         <section
           className={`sp-slide sp-slide-about ${getSlideStateClass(1)}`}
           aria-label="About"
           aria-hidden={activeSlide !== 1}
         >
-          {/* Seamless Left Hanging ID Card from background.png */}
+          {/* Full clean background.png seamlessly lightened & faded */}
           <div className="sp-about-left-bg" aria-hidden="true">
-            <div className="sp-about-lanyard-sway">
-              <img src={aboutBgImg} alt="" className="sp-about-left-img" />
-            </div>
+            <img src={aboutBgImg} alt="" className="sp-about-left-img" />
+            <div className="sp-about-light-fade" />
           </div>
-
-          {/* Decorative Organic Corner Waves (Right Side) */}
-          <svg
-            className="sp-about-waves"
-            viewBox="0 0 1440 900"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M1010 0 C1100 185, 1245 305, 1440 350 L1440 0 Z"
-              fill="#e9cfb4"
-              opacity="0.72"
-            />
-            <path
-              d="M1185 0 C1245 140, 1340 225, 1440 262 L1440 0 Z"
-              fill="#1d2b3a"
-            />
-            <path
-              d="M820 900 C1040 865, 1265 815, 1440 730 L1440 900 Z"
-              fill="#e6c4a2"
-              opacity="0.78"
-            />
-          </svg>
 
           <div className="sp-slide-inner sp-about-shell">
             <div className="sp-about-split">
@@ -297,7 +405,12 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
                 </div>
 
                 {/* MAIN WHITE CARD */}
-                <div className="sp-resume-card">
+                <div
+                  ref={resumeCardRef}
+                  className="sp-resume-card"
+                  onPointerMove={handleResumeCardMove}
+                >
+                  <span className="sp-rc-sheen" aria-hidden="true" />
                   {/* Column 1: EXPERIENCE */}
                   <div className="sp-resume-col sp-rc-col-1">
                     <div className="sp-skew-badge">
@@ -348,52 +461,8 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
                     </div>
                   </div>
 
-                  {/* Column 3: CONTACT & SOFTWARES */}
+                  {/* Column 3: SOFTWARES (Large Logo Showcase) */}
                   <div className="sp-resume-col sp-resume-col-last sp-rc-col-3">
-                    <div>
-                      <div className="sp-skew-badge">
-                        <span className="sp-skew-badge-inner">
-                          <Send size={12} strokeWidth={2.2} />
-                          CONTACT
-                        </span>
-                      </div>
-
-                      <div className="sp-rc-contact-list">
-                        <a className="sp-rc-contact-row" href="mailto:bhavesh@technomantra.in">
-                          <span className="sp-rc-icon">
-                            <Mail size={14} strokeWidth={2.1} />
-                          </span>
-                          <span>bhavesh@technomantra.in</span>
-                        </a>
-                        <a className="sp-rc-contact-row" href="tel:+919876543210">
-                          <span className="sp-rc-icon">
-                            <Phone size={14} strokeWidth={2.1} />
-                          </span>
-                          <span>+91 98765 43210</span>
-                        </a>
-                        <a
-                          className="sp-rc-contact-row"
-                          href="https://www.linkedin.com/"
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <span className="sp-rc-icon sp-rc-in">in</span>
-                          <span>linkedin.com/in/bhavesh</span>
-                        </a>
-                        <a
-                          className="sp-rc-contact-row"
-                          href="https://www.bhaveshdesigns.com"
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <span className="sp-rc-icon">
-                            <Globe size={14} strokeWidth={2.1} />
-                          </span>
-                          <span>www.bhaveshdesigns.com</span>
-                        </a>
-                      </div>
-                    </div>
-
                     <div className="sp-rc-sw-wrap">
                       <div className="sp-skew-badge">
                         <span className="sp-skew-badge-inner">
@@ -402,39 +471,48 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
                         </span>
                       </div>
 
-                      <div className="sp-sw-row">
-                        {SOFTWARES.map((sw, idx) =>
-                          sw.type === 'figma' ? (
-                            <span
-                              className="sp-sw-icon sp-sw-plain"
-                              key={sw.id}
-                              title={sw.label}
-                              style={{ '--sw-i': idx }}
-                            >
-                              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                                <path fill="#F24E1E" d="M8.5 3h3.5v6H8.5a3 3 0 1 1 0-6z" />
-                                <path fill="#FF7262" d="M12 3h3.5a3 3 0 1 1 0 6H12V3z" />
-                                <path fill="#A259FF" d="M8.5 9H12v6H8.5a3 3 0 1 1 0-6z" />
-                                <path fill="#1ABCFE" d="M12 12a3 3 0 1 1 6 0 3 3 0 0 1-6 0z" />
-                                <path fill="#0ACF83" d="M8.5 15H12v3a3 3 0 1 1-3.5-3z" />
-                              </svg>
-                            </span>
-                          ) : (
-                            <span
-                              className="sp-sw-icon sp-sw-adobe"
-                              key={sw.id}
-                              title={sw.label}
-                              style={{
-                                '--sw-i': idx,
-                                backgroundColor: sw.bg,
-                                color: sw.fg,
-                                border: `1.5px solid ${sw.border}`,
-                              }}
-                            >
-                              {sw.code}
-                            </span>
-                          )
-                        )}
+                      <div className="sp-sw-grid">
+                        {SOFTWARES.map((sw, idx) => (
+                          <div
+                            className={`sp-sw-tile sp-sw-icon ${idx === SOFTWARES.length - 1 ? 'sp-sw-tile-last' : ''}`}
+                            key={sw.id}
+                            title={sw.label}
+                            style={{ '--sw-i': idx, '--sw-glow': sw.glow }}
+                          >
+                            {sw.type === 'figma' ? (
+                              <span className="sp-sw-logo-box sp-sw-plain">
+                                <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+                                  <path fill="#F24E1E" d="M8.5 3h3.5v6H8.5a3 3 0 1 1 0-6z" />
+                                  <path fill="#FF7262" d="M12 3h3.5a3 3 0 1 1 0 6H12V3z" />
+                                  <path fill="#A259FF" d="M8.5 9H12v6H8.5a3 3 0 1 1 0-6z" />
+                                  <path fill="#1ABCFE" d="M12 12a3 3 0 1 1 6 0 3 3 0 0 1-6 0z" />
+                                  <path fill="#0ACF83" d="M8.5 15H12v3a3 3 0 1 1-3.5-3z" />
+                                </svg>
+                              </span>
+                            ) : sw.type === 'corel' ? (
+                              <span className="sp-sw-logo-box sp-sw-corel">
+                                <img
+                                  src={corelLogoImg}
+                                  alt="CorelDRAW"
+                                  className="sp-sw-corel-img"
+                                  draggable={false}
+                                />
+                              </span>
+                            ) : (
+                              <span
+                                className="sp-sw-logo-box sp-sw-adobe"
+                                style={{
+                                  backgroundColor: sw.bg,
+                                  color: sw.fg,
+                                  border: `1.5px solid ${sw.border}`,
+                                }}
+                              >
+                                {sw.code}
+                              </span>
+                            )}
+                            <span className="sp-sw-name">{sw.label}</span>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   </div>
@@ -445,7 +523,11 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
         </section>
 
         {/* SLIDE 03: SELECTED PROJECTS (Asymmetric Mosaic Gallery) */}
-        <SelectedProjectsSection stateClass={getSlideStateClass(2)} isActive={activeSlide === 2} />
+        <SelectedProjectsSection
+          stateClass={getSlideStateClass(2)}
+          isActive={activeSlide === 2}
+          onPreviewChange={setIsLightboxOpen}
+        />
 
         {/* SLIDE 04: SKILLS & EXPERTISE */}
         <SkillsSection stateClass={getSlideStateClass(3)} isActive={activeSlide === 3} />

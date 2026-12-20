@@ -1,15 +1,33 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ArrowRight, ExternalLink, Github, Globe, Laptop, Sparkles, Layers, Play, Pause } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
+  Sparkles,
+  Palette,
+  Award,
+  Flame,
+  Heart,
+  Play,
+  Pause,
+  X,
+  Expand,
+} from 'lucide-react';
+import projPurpleGecko from './assets/iamges/IMAGES/image.png';
+import projJisara from './assets/iamges/IMAGES/image copy.png';
+import projVB from './assets/iamges/IMAGES/image copy 2.png';
+import projGanesh from './assets/iamges/IMAGES/image copy 3.png';
+import projMarwadi from './assets/iamges/IMAGES/image copy 4.png';
 import './projects.css';
 
-// Faceted 3D Ruby / Magenta Gemstone Corner matching the user's sample image
-function GemstoneCorner({ position = "tl" }) {
+// Faceted 3D Ruby / Magenta Gemstone Corner
+function GemstoneCorner({ position = 'tl' }) {
   const transforms = {
-    tl: "rotate(0deg)",
-    tr: "rotate(90deg)",
-    br: "rotate(180deg)",
-    bl: "rotate(270deg)",
+    tl: 'rotate(0deg)',
+    tr: 'rotate(90deg)',
+    br: 'rotate(180deg)',
+    bl: 'rotate(270deg)',
   };
 
   return (
@@ -20,218 +38,70 @@ function GemstoneCorner({ position = "tl" }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      {/* Outer bezel backing */}
       <polygon points="0,0 40,0 26,14 14,26 0,40" fill="#4c0519" opacity="0.9" />
-      {/* Upper facet: Bright ruby pink */}
       <polygon points="4,4 36,4 26,14 14,14" fill="#fb7185" />
-      {/* Left facet: Mid crimson */}
       <polygon points="4,4 14,14 14,26 4,36" fill="#f43f5e" />
-      {/* Center peak facet: Ultra-bright diamond sparkle */}
       <polygon points="14,14 26,14 20,20" fill="#fff1f2" />
       <polygon points="14,14 20,20 14,26" fill="#fecdd3" />
-      {/* Lower right facets: Deep ruby shadow */}
       <polygon points="26,14 36,4 36,36 20,20" fill="#e11d48" />
       <polygon points="14,26 20,20 36,36 4,36" fill="#be123c" />
-      {/* Specular highlight lines */}
       <line x1="4" y1="4" x2="20" y2="20" stroke="#ffffff" strokeWidth="1.2" opacity="0.8" />
       <line x1="36" y1="4" x2="20" y2="20" stroke="#fecdd3" strokeWidth="0.8" opacity="0.6" />
     </svg>
   );
 }
 
-// Visual Artwork Mockups for each project
-function ProjectScreen({ project }) {
-  switch (project.id) {
-    case 'shiv-safar':
-      return (
-        <div className="screen-art screen-shiv-safar">
-          <div className="art-sky">
-            <div className="art-sun-glow" />
-            <div className="art-airplane">
-              <svg viewBox="0 0 60 24" fill="none" className="airplane-svg">
-                <path d="M4 14 L24 13 L34 3 L40 3 L35 12 L54 11 C57 11 59 13 57 15 L50 16 L53 22 L49 22 L44 17 L24 17 L20 22 L16 22 L18 16 Z" fill="#ffffff" />
-              </svg>
-            </div>
-            <div className="art-mountains" />
-            <div className="art-mountains-front" />
-          </div>
-          <div className="art-road">
-            <div className="art-bus">
-              <div className="bus-body">
-                <div className="bus-windshield" />
-                <div className="bus-windows">
-                  <span /><span /><span /><span />
-                </div>
-                <div className="bus-headlights" />
-              </div>
-            </div>
-          </div>
-          <div className="art-overlay-text">
-            <span className="art-brand-badge">Shiv Safar Holidays</span>
-            <h3>Making Every<br /><span className="gold-text">Trip Special</span></h3>
-            <span className="art-cta-mini">Explore · Travel · Discover</span>
-          </div>
-        </div>
-      );
-
-    case 'aura':
-      return (
-        <div className="screen-art screen-aura">
-          <div className="art-earbuds-scene">
-            <div className="earbud-glow-cyan" />
-            <div className="earbud-glow-pink" />
-            <div className="earbuds-case">
-              <div className="case-lid" />
-              <div className="case-glow-ring" />
-            </div>
-            <div className="earbud-left">
-              <div className="bud-head" />
-              <div className="bud-stem" />
-            </div>
-            <div className="earbud-right">
-              <div className="bud-head" />
-              <div className="bud-stem" />
-            </div>
-          </div>
-          <div className="art-overlay-text">
-            <span className="art-brand-badge">Aura Sound</span>
-            <h3>Premium<br /><span className="cyan-text">Audio Experience</span></h3>
-            <span className="art-cta-mini">Hi-Res Wireless · Active ANC</span>
-          </div>
-        </div>
-      );
-
-    case 'sikhar-fleet':
-      return (
-        <div className="screen-art screen-fleet">
-          <div className="fleet-dashboard-mockup">
-            <div className="fleet-stat-row">
-              <div className="fleet-stat-pill">
-                <span className="pill-lbl">Vehicles</span>
-                <strong>42</strong>
-              </div>
-              <div className="fleet-stat-pill">
-                <span className="pill-lbl">Active</span>
-                <strong className="green-txt">38</strong>
-              </div>
-              <div className="fleet-stat-pill">
-                <span className="pill-lbl">Alerts</span>
-                <strong className="pink-txt">4</strong>
-              </div>
-            </div>
-            <div className="fleet-chart-wave">
-              <svg viewBox="0 0 240 60" fill="none" className="chart-svg">
-                <path d="M0,45 Q40,15 80,35 T160,20 T240,10 L240,60 L0,60 Z" fill="url(#chartGrad)" opacity="0.4" />
-                <path d="M0,45 Q40,15 80,35 T160,20 T240,10" stroke="#c084fc" strokeWidth="2.5" fill="none" />
-                <defs>
-                  <linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#c084fc" stopOpacity="0.8" />
-                    <stop offset="100%" stopColor="#581c87" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <div className="fleet-donut-ring" />
-          </div>
-          <div className="art-overlay-text">
-            <span className="art-brand-badge">Sikhar Fleet</span>
-            <h3>Fleet<br /><span className="purple-text">Intelligence</span></h3>
-            <span className="art-cta-mini">Real-Time Telemetry &amp; Routes</span>
-          </div>
-        </div>
-      );
-
-    case 'kamui':
-      return (
-        <div className="screen-art screen-kamui">
-          <div className="kamui-art-backdrop">
-            <div className="kamui-blood-moon" />
-            <div className="kamui-temple-silhouette" />
-            <div className="kamui-rune-circle" />
-            <div className="kamui-sparks">✦ ✧ ✦</div>
-          </div>
-          <div className="art-overlay-text">
-            <span className="art-brand-badge">神の世界 · KAMUI</span>
-            <h3>Beyond The<br /><span className="pink-text">Spirit Veil</span></h3>
-            <span className="art-cta-mini">WebGL Experience · Art Direction</span>
-          </div>
-        </div>
-      );
-
-    case 'mythos':
-      return (
-        <div className="screen-art screen-mythos">
-          <div className="mythos-art-backdrop">
-            <div className="mythos-constellation" />
-            <div className="mythos-tarot-duo">
-              <div className="mythos-card-a" />
-              <div className="mythos-card-b" />
-            </div>
-          </div>
-          <div className="art-overlay-text">
-            <span className="art-brand-badge">MYTHOS ARCANA</span>
-            <h3>Card<br /><span className="gold-text">Universe</span></h3>
-            <span className="art-cta-mini">Dark Fantasy Identity &amp; System</span>
-          </div>
-        </div>
-      );
-
-    default:
-      return null;
-  }
-}
-
-// 5 Curated Projects matching user's requested sample aesthetic
+// 5 Real Final Client Projects from src/assets/iamges/IMAGES/
 const projectsList = [
   {
-    id: 'shiv-safar',
+    id: 'purple-gecko',
     indexStr: '01 / 05',
-    category: 'Business Website',
-    catIcon: Globe,
-    title: 'Shiv Safar Holidays',
-    desc: 'A travel website for booking holiday packages with stunning UI and smooth booking experience.',
-    link: '#contact',
-    github: 'https://github.com/',
+    category: 'Brand Identity',
+    catIcon: Palette,
+    title: 'Purple Gecko',
+    desc: 'Bold 3D geometric brand identity and mascot wordmark built around the tagline “Where your brand climbs higher.”',
+    image: projPurpleGecko,
+    bg: '#e8e7e6',
   },
   {
-    id: 'aura',
+    id: 'jisara-essence',
     indexStr: '02 / 05',
-    category: 'Web Application',
-    catIcon: Laptop,
-    title: 'E-Commerce Platform',
-    desc: 'A modern e-commerce solution with product management, custom audio visualizer, cart, and secure checkout.',
-    link: '#contact',
-    github: 'https://github.com/',
+    category: 'Luxury Monogram',
+    catIcon: Award,
+    title: 'Jisara Essence',
+    desc: 'Elegant triangular crest monogram and embossed typography crafted for an elevated lifestyle and wellness brand.',
+    image: projJisara,
+    bg: '#dcdcdb',
   },
   {
-    id: 'sikhar-fleet',
+    id: 'vb-creative',
     indexStr: '03 / 05',
-    category: 'Web Application',
-    catIcon: Laptop,
-    title: 'Fleet Management System',
-    desc: 'A fleet operations platform to manage vehicles, trips, live route telemetry, fuel, and revenues.',
-    link: '#contact',
-    github: 'https://github.com/',
-  },
-  {
-    id: 'kamui',
-    indexStr: '04 / 05',
-    category: 'Digital Experience',
+    category: 'Mascot Logo',
     catIcon: Sparkles,
-    title: 'KAMUI — The Spirit World',
-    desc: 'An immersive interactive art experience blending Japanese dark folklore with cutting-edge 3D animation.',
-    link: '#contact',
-    github: 'https://github.com/',
+    title: 'VB Creative Monogram',
+    desc: 'Clever negative-space monogram blending the VB initials with a sleek bow-tie cat silhouette in vivid violet.',
+    image: projVB,
+    bg: '#ffffff',
   },
   {
-    id: 'mythos',
+    id: 'shree-ganesh',
+    indexStr: '04 / 05',
+    category: 'Devotional Brand',
+    catIcon: Flame,
+    title: 'Shree Ganesh',
+    desc: 'High-contrast golden display typography paired with a minimalist red Lord Ganesha line-art mark on obsidian black.',
+    image: projGanesh,
+    bg: '#000000',
+  },
+  {
+    id: 'marwadi-milan',
     indexStr: '05 / 05',
-    category: 'Game Identity',
-    catIcon: Layers,
-    title: 'Mythos — Card Universe',
-    desc: 'Full visual design system, celestial card identity, and typography for a dark fantasy universe.',
-    link: '#contact',
-    github: 'https://github.com/',
+    category: 'Illustrated Brand',
+    catIcon: Heart,
+    title: 'Marwadi Milan',
+    desc: 'Warm traditional Rajasthani mascot illustration and custom decorative script created for a matrimonial platform.',
+    image: projMarwadi,
+    bg: '#ffffff',
   },
 ];
 
@@ -239,81 +109,83 @@ export default function ProjectsSection() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
+  const [previewIdx, setPreviewIdx] = useState(null);
+  const [sideOffset, setSideOffset] = useState(345);
   const total = projectsList.length;
+
+  useEffect(() => {
+    const updateOffset = () => {
+      const w = window.innerWidth;
+      if (w < 1024) setSideOffset(230);
+      else if (w < 1280) setSideOffset(290);
+      else setSideOffset(345);
+    };
+    updateOffset();
+    window.addEventListener('resize', updateOffset);
+    return () => window.removeEventListener('resize', updateOffset);
+  }, []);
 
   const sectionRef = useRef(null);
   const [isSectionVisible, setIsSectionVisible] = useState(false);
-  const [scrollDir, setScrollDir] = useState('down'); // 'down' or 'up'
+  const [scrollDir, setScrollDir] = useState('down');
 
   const nextProject = () => setActiveIdx((prev) => (prev + 1) % total);
   const prevProject = () => setActiveIdx((prev) => (prev - 1 + total) % total);
 
-  // 1. Direction-aware scroll detection (Down vs Up)
   useEffect(() => {
     let lastY = window.scrollY;
-
     const handleScroll = () => {
       const currentY = window.scrollY;
-      if (currentY > lastY + 5) {
-        setScrollDir('down');
-      } else if (currentY < lastY - 5) {
-        setScrollDir('up');
-      }
+      if (currentY > lastY + 5) setScrollDir('down');
+      else if (currentY < lastY - 5) setScrollDir('up');
       lastY = currentY;
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // 2. IntersectionObserver: Does NOT animate on refresh at top; ONLY animates when user enters section!
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsSectionVisible(entry.isIntersecting);
-      },
-      {
-        threshold: 0.18, // Triggers only when user genuinely arrives at this section
-      }
+      ([entry]) => setIsSectionVisible(entry.isIntersecting),
+      { threshold: 0.18 }
     );
-
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
-  // 3. Relaxed, Calm Automatic Rotation: 5.0 seconds per card so user can admire details peacefully
   useEffect(() => {
-    if (!isAutoPlay || isHovered || !isSectionVisible) return;
+    if (!isAutoPlay || isHovered || !isSectionVisible || previewIdx !== null) return undefined;
     const interval = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % total);
     }, 5000);
     return () => clearInterval(interval);
-  }, [isAutoPlay, isHovered, isSectionVisible, total]);
+  }, [isAutoPlay, isHovered, isSectionVisible, previewIdx, total]);
 
-  // 4. Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
+      if (previewIdx !== null) {
+        if (e.key === 'Escape') setPreviewIdx(null);
+        if (e.key === 'ArrowRight') setPreviewIdx((p) => (p + 1) % total);
+        if (e.key === 'ArrowLeft') setPreviewIdx((p) => (p - 1 + total) % total);
+        return;
+      }
       if (e.key === 'ArrowRight') nextProject();
       if (e.key === 'ArrowLeft') prevProject();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [previewIdx, total]);
 
-  // Entrance Y offset based on scroll direction:
-  // Coming down from top -> cards rise up from bottom (y: +220)
-  // Coming up from bottom -> cards descend from top (y: -220)
   const entryY = scrollDir === 'down' ? 220 : -220;
   const entryRotX = scrollDir === 'down' ? 32 : -32;
+  const activePreview = previewIdx !== null ? projectsList[previewIdx] : null;
 
   return (
     <section className="projects-showcase-section" id="work" ref={sectionRef}>
-      {/* Dark Mystic Atmosphere Glows & Drifting Embers */}
       <div className="mystic-ambient-mist" />
       <div className="mystic-pulse-orb orb-left" />
       <div className="mystic-pulse-orb orb-right" />
 
-      {/* Floating Mystic Spirit Sparks */}
       <div className="mystic-embers-layer">
         <span className="ember e1">✦</span>
         <span className="ember e2">✧</span>
@@ -323,7 +195,6 @@ export default function ProjectsSection() {
       </div>
 
       <div className="projects-inner-container">
-        {/* Section Header */}
         <div className="projects-header">
           <motion.span
             className="portfolio-kicker"
@@ -351,11 +222,10 @@ export default function ProjectsSection() {
             animate={isSectionVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{ duration: 0.9, delay: 0.2 }}
           >
-            A curated collection of real-world projects I’ve designed and developed.
+            A curated collection of real-world brand identities &amp; logos crafted by Bhavesh Vagh.
           </motion.p>
         </div>
 
-        {/* 3D Coverflow Stage with Direction-Aware Staggered 3D Entrance */}
         <div
           className="coverflow-stage"
           onMouseEnter={() => setIsHovered(true)}
@@ -363,7 +233,6 @@ export default function ProjectsSection() {
         >
           <div className="coverflow-track">
             {projectsList.map((project, idx) => {
-              // Calculate relative offset from activeIdx (-2, -1, 0, 1, 2)
               let offset = idx - activeIdx;
               if (offset > Math.floor(total / 2)) offset -= total;
               if (offset < -Math.floor(total / 2)) offset += total;
@@ -373,13 +242,12 @@ export default function ProjectsSection() {
               const isRight = offset === 1;
               const isHidden = Math.abs(offset) > 1;
 
-              // 3D destination positioning
               let xPos = 0;
               let scale = 0.85;
               let rotY = 0;
               let zIndex = 5;
               let targetOpacity = 0.72;
-              let cardDelay = isMiddle ? 0.25 : isLeft ? 0.08 : 0.42;
+              const cardDelay = isMiddle ? 0.25 : isLeft ? 0.08 : 0.42;
 
               if (isMiddle) {
                 xPos = 0;
@@ -388,13 +256,13 @@ export default function ProjectsSection() {
                 zIndex = 20;
                 targetOpacity = 1;
               } else if (isLeft) {
-                xPos = -345;
+                xPos = -sideOffset;
                 scale = 0.86;
                 rotY = 14;
                 zIndex = 8;
                 targetOpacity = 0.74;
               } else if (isRight) {
-                xPos = 345;
+                xPos = sideOffset;
                 scale = 0.86;
                 rotY = -14;
                 zIndex = 8;
@@ -411,7 +279,8 @@ export default function ProjectsSection() {
                   className={`coverflow-card ${isMiddle ? 'card-center-big' : 'card-side-back'}`}
                   onClick={() => {
                     if (isLeft) prevProject();
-                    if (isRight) nextProject();
+                    else if (isRight) nextProject();
+                    else if (isMiddle) setPreviewIdx(idx);
                   }}
                   initial={false}
                   animate={
@@ -419,11 +288,11 @@ export default function ProjectsSection() {
                       ? {
                           x: xPos,
                           y: 0,
-                          scale: scale,
+                          scale,
                           rotateX: 0,
                           rotateY: rotY,
                           opacity: targetOpacity,
-                          zIndex: zIndex,
+                          zIndex,
                         }
                       : {
                           x: xPos,
@@ -432,96 +301,102 @@ export default function ProjectsSection() {
                           rotateX: entryRotX,
                           rotateY: rotY,
                           opacity: 0,
-                          zIndex: zIndex,
+                          zIndex,
                         }
                   }
                   transition={{
-                    duration: 1.35, // Calm, generous, majestic duration
+                    duration: 1.35,
                     delay: isSectionVisible ? cardDelay : 0,
-                    ease: [0.16, 1, 0.3, 1], // Smooth cinematic deceleration
+                    ease: [0.16, 1, 0.3, 1],
                   }}
                   style={{
                     pointerEvents: isHidden ? 'none' : 'auto',
                   }}
                 >
                   <div className="gemstone-card-frame">
-                    {/* 4 Corner Gemstone Crystals */}
                     <GemstoneCorner position="tl" />
                     <GemstoneCorner position="tr" />
                     <GemstoneCorner position="bl" />
                     <GemstoneCorner position="br" />
 
-                    {/* Metallic Frame Bevel Highlights */}
                     <div className="frame-bevel-top" />
                     <div className="frame-bevel-bottom" />
                     <div className="frame-side-tab tab-left" />
                     <div className="frame-side-tab tab-right" />
 
-                    {/* Top Center Index Tag (e.g. 01 / 05) */}
                     <div className="card-top-index-pill">
                       <span>{project.indexStr}</span>
                     </div>
 
-                    {/* Inner Card Content */}
                     <div className="card-inner-canvas">
-                      {/* Top Visual Screen Preview */}
-                      <div className="card-screen-wrap">
-                        <ProjectScreen project={project} />
+                      {/* Real Project Artwork Frame */}
+                      <div
+                        className="card-screen-wrap"
+                        style={{
+                          background: project.bg,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          padding: 14,
+                        }}
+                      >
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'contain',
+                            display: 'block',
+                          }}
+                          draggable={false}
+                        />
                       </div>
 
-                      {/* Bottom Info Section */}
                       <div className="card-meta-wrap">
-                        {/* Category Pill */}
                         <div className="category-pill-tag">
                           <project.catIcon size={13} className="pill-icon" />
                           <span>{project.category}</span>
                         </div>
 
-                        {/* Title */}
                         <h3 className="project-title-text">{project.title}</h3>
-
-                        {/* Description */}
                         <p className="project-desc-text">{project.desc}</p>
 
-                        {/* Action Buttons Row */}
                         <div className="project-actions-row">
                           <div className="icon-btns-group">
-                            <a
-                              href={project.github}
-                              target="_blank"
-                              rel="noreferrer"
+                            <button
+                              type="button"
                               className="circle-act-btn"
-                              aria-label="View Source Code"
-                              onClick={(e) => e.stopPropagation()}
+                              aria-label={`Expand ${project.title}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setPreviewIdx(idx);
+                              }}
+                              style={{ cursor: 'pointer' }}
                             >
-                              <Github size={15} />
-                            </a>
-                            <a
-                              href={project.link}
-                              className="circle-act-btn"
-                              aria-label="Preview Project"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              <ExternalLink size={15} />
-                            </a>
+                              <Expand size={14} />
+                            </button>
                           </div>
 
                           <span className="actions-divider" />
 
-                          <a
-                            href={project.link}
+                          <button
+                            type="button"
                             className="view-project-link"
-                            onClick={(e) => e.stopPropagation()}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setPreviewIdx(idx);
+                            }}
+                            style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
                           >
                             <span>View Project</span>
                             <ArrowRight size={15} className="arrow-svg" />
-                          </a>
+                          </button>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* 3D Floor Shadow under the Card */}
                   <div className={`card-floor-depth-shadow ${isMiddle ? 'shadow-middle-big' : ''}`} />
                 </motion.div>
               );
@@ -529,26 +404,21 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Bottom Carousel Navigation Controls */}
         <motion.div
           className="carousel-controls-bar"
           initial={{ opacity: 0, y: 20 }}
           animate={isSectionVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.9, delay: 0.5 }}
         >
-          {/* Previous Button */}
           <button
             className="carousel-nav-btn btn-prev"
             onClick={prevProject}
             aria-label="Previous Project"
           >
-            <span className="btn-icon-box">
-              <ChevronLeft size={16} />
-            </span>
+            <span className="btn-icon-box"><ChevronLeft size={16} /></span>
             <span className="btn-label-text">PREVIOUS</span>
           </button>
 
-          {/* Center Progress Dashes & Auto-Play Status Indicator */}
           <div className="carousel-center-ctrls">
             <div className="carousel-dashes-track">
               {projectsList.map((_, i) => (
@@ -561,31 +431,174 @@ export default function ProjectsSection() {
               ))}
             </div>
 
-            {/* Play / Pause Toggle Button */}
             <button
               className="autoplay-toggle-btn"
               onClick={() => setIsAutoPlay(!isAutoPlay)}
-              title={isAutoPlay ? "Pause Auto-Rotation" : "Resume Auto-Rotation"}
-              aria-label={isAutoPlay ? "Pause Auto-Rotation" : "Resume Auto-Rotation"}
+              title={isAutoPlay ? 'Pause Auto-Rotation' : 'Resume Auto-Rotation'}
+              aria-label={isAutoPlay ? 'Pause Auto-Rotation' : 'Resume Auto-Rotation'}
             >
               {isAutoPlay ? <Pause size={12} /> : <Play size={12} />}
-              <span className="autoplay-status-dot" style={{ background: isAutoPlay ? '#ec4899' : '#6b7280' }} />
+              <span
+                className="autoplay-status-dot"
+                style={{ background: isAutoPlay ? '#ec4899' : '#6b7280' }}
+              />
             </button>
           </div>
 
-          {/* Next Button */}
           <button
             className="carousel-nav-btn btn-next"
             onClick={nextProject}
             aria-label="Next Project"
           >
             <span className="btn-label-text">NEXT</span>
-            <span className="btn-icon-box">
-              <ChevronRight size={16} />
-            </span>
+            <span className="btn-icon-box"><ChevronRight size={16} /></span>
           </button>
         </motion.div>
       </div>
+
+      {/* Fullscreen Lightbox Preview for Real Projects */}
+      <AnimatePresence>
+        {activePreview && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPreviewIdx(null)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 900,
+              background: 'rgba(10, 4, 20, 0.88)',
+              backdropFilter: 'blur(16px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: 20,
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                position: 'relative',
+                width: 'min(900px, 100%)',
+                borderRadius: 22,
+                background: '#170926',
+                border: '1px solid rgba(236, 72, 153, 0.45)',
+                boxShadow: '0 32px 80px rgba(0,0,0,0.75)',
+                padding: 16,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 14,
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setPreviewIdx(null)}
+                aria-label="Close preview"
+                style={{
+                  position: 'absolute',
+                  top: 24,
+                  right: 24,
+                  zIndex: 5,
+                  width: 38,
+                  height: 38,
+                  borderRadius: '50%',
+                  border: '1px solid rgba(255,255,255,0.28)',
+                  background: 'rgba(16,6,28,0.8)',
+                  color: '#ffffff',
+                  display: 'grid',
+                  placeItems: 'center',
+                  cursor: 'pointer',
+                }}
+              >
+                <X size={18} />
+              </button>
+
+              <div
+                style={{
+                  position: 'relative',
+                  width: '100%',
+                  height: 'min(62vh, 520px)',
+                  borderRadius: 14,
+                  background: activePreview.bg,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: 24,
+                  overflow: 'hidden',
+                }}
+              >
+                <img
+                  src={activePreview.image}
+                  alt={activePreview.title}
+                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setPreviewIdx((p) => (p - 1 + total) % total)}
+                  aria-label="Previous project"
+                  style={{
+                    position: 'absolute',
+                    left: 12,
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    width: 40,
+                    height: 40,
+                    borderRadius: '50%',
+                    border: '1px solid rgba(236,72,153,0.45)',
+                    background: 'rgba(16,6,28,0.78)',
+                    color: '#ffffff',
+                    display: 'grid',
+                    placeItems: 'center',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <ChevronLeft size={19} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewIdx((p) => (p + 1) % total)}
+                  aria-label="Next project"
+                  style={{
+                    position: 'absolute',
+                    right: 12,
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    width: 40,
+                    height: 40,
+                    borderRadius: '50%',
+                    border: '1px solid rgba(236,72,153,0.45)',
+                    background: 'rgba(16,6,28,0.78)',
+                    color: '#ffffff',
+                    display: 'grid',
+                    placeItems: 'center',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <ChevronRight size={19} />
+                </button>
+              </div>
+
+              <div style={{ padding: '0 6px 4px', color: '#f7efff' }}>
+                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, color: '#f472b6' }}>
+                  {activePreview.indexStr} · {activePreview.category.toUpperCase()}
+                </span>
+                <h3 style={{ margin: '4px 0', fontSize: 22, fontFamily: 'Space Grotesk, sans-serif' }}>
+                  {activePreview.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: 13.5, color: '#c4b5cc', lineHeight: 1.55 }}>
+                  {activePreview.desc}
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

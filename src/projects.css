@@ -967,18 +967,43 @@
 
 @media (max-width: 768px) {
   .projects-showcase-section {
-    padding: 70px 0 80px;
+    padding: 64px 0 72px;
     min-height: auto;
   }
 
+  .projects-inner-container {
+    width: calc(100% - 28px);
+  }
+
+  .projects-header {
+    margin-bottom: 34px;
+  }
+
+  .projects-title-row {
+    gap: 10px;
+  }
+
+  .bracket-accent {
+    font-size: 24px;
+  }
+
+  .projects-subtitle {
+    font-size: 13.5px;
+  }
+
   .coverflow-stage {
-    height: 490px;
+    height: 470px;
     perspective: 800px;
+    margin-bottom: 28px;
   }
 
   .coverflow-card {
-    width: 280px;
-    height: 460px;
+    width: min(310px, calc(100vw - 44px));
+    height: 445px;
+  }
+
+  .card-screen-wrap {
+    height: 198px;
   }
 
   .card-side-back {
@@ -990,7 +1015,24 @@
   }
 
   .carousel-controls-bar {
-    padding: 0;
+    padding: 0 4px;
+    gap: 10px;
+  }
+
+  .carousel-center-ctrls {
+    gap: 10px;
+  }
+
+  .carousel-dashes-track {
+    gap: 6px;
+  }
+
+  .dash-pill {
+    width: 16px;
+  }
+
+  .dash-pill.dash-active {
+    width: 28px;
   }
 
   .btn-label-text {
