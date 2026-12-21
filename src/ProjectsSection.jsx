@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronLeft,
@@ -9,16 +9,30 @@ import {
   Award,
   Flame,
   Heart,
+  Zap,
+  BookOpen,
+  Building2,
+  Share2,
   Play,
   Pause,
   X,
   Expand,
 } from 'lucide-react';
+
+// 5 New Featured Main Projects
+import projAnimalPro from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.51.35 PM.jpeg';
+import projSamratGold from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.50.06 PM (1).jpeg';
+import projFunEnza from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.50.06 PM.jpeg';
+import projWesternBooth from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.50.07 PM.jpeg';
+import projDextroDelight from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.50.07 PM (1).jpeg';
+
+// 5 Brand Identity & Logo Projects
 import projPurpleGecko from './assets/iamges/IMAGES/image.png';
 import projJisara from './assets/iamges/IMAGES/image copy.png';
+import projMarwadi from './assets/iamges/IMAGES/image copy 4.png';
 import projVB from './assets/iamges/IMAGES/image copy 2.png';
 import projGanesh from './assets/iamges/IMAGES/image copy 3.png';
-import projMarwadi from './assets/iamges/IMAGES/image copy 4.png';
+
 import './projects.css';
 
 // Faceted 3D Ruby / Magenta Gemstone Corner
@@ -51,66 +65,149 @@ function GemstoneCorner({ position = 'tl' }) {
   );
 }
 
-// 5 Real Final Client Projects from src/assets/iamges/IMAGES/
-const projectsList = [
+// All 10 Real Final Projects from src/assets/iamges/IMAGES/
+const allProjectsList = [
+  {
+    id: 'animal-pro',
+    group: 'featured',
+    featured: true,
+    category: 'Packaging & Key Visual',
+    catIcon: Zap,
+    title: 'Animal Pro',
+    desc: 'High-impact fiery energy drink bottle packaging, bull mascot illustration, and dramatic lightning product visual.',
+    image: projAnimalPro,
+    bg: '#140202',
+    fit: 'cover',
+  },
+  {
+    id: 'samrat-gold',
+    group: 'featured',
+    featured: true,
+    category: 'Brochure & Catalogue',
+    catIcon: BookOpen,
+    title: 'Samrat Gold',
+    desc: 'Luxury multi-page jewellery catalogue crafted under the theme “Elegance Designed for Generations.”',
+    image: projSamratGold,
+    bg: '#b4b4b4',
+    fit: 'contain',
+  },
+  {
+    id: 'funenza',
+    group: 'featured',
+    featured: true,
+    category: 'Brand Identity',
+    catIcon: Sparkles,
+    title: 'FunEnza',
+    desc: 'Vibrant electric-neon wordmark and geometric triangle crest (“Let’s Play Big”) styled on dark brick.',
+    image: projFunEnza,
+    bg: '#16181c',
+    fit: 'cover',
+  },
+  {
+    id: 'western-booth',
+    group: 'featured',
+    featured: true,
+    category: 'Exhibition Booth 3D',
+    catIcon: Building2,
+    title: 'Western Electrotrans',
+    desc: 'Complete 3D corporate exhibition stall featuring timeline storytelling walls, product displays, and reception branding.',
+    image: projWesternBooth,
+    bg: '#ffffff',
+    fit: 'contain',
+  },
+  {
+    id: 'dextro-delight',
+    group: 'featured',
+    featured: true,
+    category: 'Social & Packaging',
+    catIcon: Share2,
+    title: 'Dextro Delight',
+    desc: 'High-converting social media campaign post featuring Salt PVD kraft pouch mockup and bold brand typography.',
+    image: projDextroDelight,
+    bg: '#2c5825',
+    fit: 'contain',
+  },
   {
     id: 'purple-gecko',
-    indexStr: '01 / 05',
+    group: 'logos',
+    featured: false,
     category: 'Brand Identity',
     catIcon: Palette,
     title: 'Purple Gecko',
     desc: 'Bold 3D geometric brand identity and mascot wordmark built around the tagline “Where your brand climbs higher.”',
     image: projPurpleGecko,
-    bg: '#e8e7e6',
+    bg: '#e7e6e5',
+    fit: 'contain',
   },
   {
     id: 'jisara-essence',
-    indexStr: '02 / 05',
+    group: 'logos',
+    featured: false,
     category: 'Luxury Monogram',
     catIcon: Award,
     title: 'Jisara Essence',
     desc: 'Elegant triangular crest monogram and embossed typography crafted for an elevated lifestyle and wellness brand.',
     image: projJisara,
     bg: '#dcdcdb',
-  },
-  {
-    id: 'vb-creative',
-    indexStr: '03 / 05',
-    category: 'Mascot Logo',
-    catIcon: Sparkles,
-    title: 'VB Creative Monogram',
-    desc: 'Clever negative-space monogram blending the VB initials with a sleek bow-tie cat silhouette in vivid violet.',
-    image: projVB,
-    bg: '#ffffff',
-  },
-  {
-    id: 'shree-ganesh',
-    indexStr: '04 / 05',
-    category: 'Devotional Brand',
-    catIcon: Flame,
-    title: 'Shree Ganesh',
-    desc: 'High-contrast golden display typography paired with a minimalist red Lord Ganesha line-art mark on obsidian black.',
-    image: projGanesh,
-    bg: '#000000',
+    fit: 'contain',
   },
   {
     id: 'marwadi-milan',
-    indexStr: '05 / 05',
+    group: 'logos',
+    featured: false,
     category: 'Illustrated Brand',
     catIcon: Heart,
     title: 'Marwadi Milan',
     desc: 'Warm traditional Rajasthani mascot illustration and custom decorative script created for a matrimonial platform.',
     image: projMarwadi,
     bg: '#ffffff',
+    fit: 'contain',
+  },
+  {
+    id: 'vb-creative',
+    group: 'logos',
+    featured: false,
+    category: 'Mascot Logo',
+    catIcon: Sparkles,
+    title: 'VB Creative Monogram',
+    desc: 'Clever negative-space monogram blending the VB initials with a sleek bow-tie cat silhouette in vivid violet.',
+    image: projVB,
+    bg: '#ffffff',
+    fit: 'contain',
+  },
+  {
+    id: 'shree-ganesh',
+    group: 'logos',
+    featured: false,
+    category: 'Devotional Brand',
+    catIcon: Flame,
+    title: 'Shree Ganesh',
+    desc: 'High-contrast golden display typography paired with a minimalist red Lord Ganesha line-art mark on obsidian black.',
+    image: projGanesh,
+    bg: '#000000',
+    fit: 'contain',
   },
 ];
 
+const FILTERS = [
+  { id: 'all', label: 'All Projects', count: allProjectsList.length },
+  { id: 'featured', label: 'Featured', count: 5 },
+  { id: 'logos', label: 'Brand Logos', count: 5 },
+];
+
 export default function ProjectsSection() {
+  const [activeFilter, setActiveFilter] = useState('all');
   const [activeIdx, setActiveIdx] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [previewIdx, setPreviewIdx] = useState(null);
   const [sideOffset, setSideOffset] = useState(345);
+
+  const projectsList = useMemo(() => {
+    if (activeFilter === 'all') return allProjectsList;
+    return allProjectsList.filter((p) => p.group === activeFilter);
+  }, [activeFilter]);
+
   const total = projectsList.length;
 
   useEffect(() => {
@@ -131,6 +228,12 @@ export default function ProjectsSection() {
 
   const nextProject = () => setActiveIdx((prev) => (prev + 1) % total);
   const prevProject = () => setActiveIdx((prev) => (prev - 1 + total) % total);
+
+  const handleFilterChange = (filterId) => {
+    setActiveFilter(filterId);
+    setActiveIdx(0);
+    setPreviewIdx(null);
+  };
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -157,7 +260,7 @@ export default function ProjectsSection() {
     if (!isAutoPlay || isHovered || !isSectionVisible || previewIdx !== null) return undefined;
     const interval = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % total);
-    }, 5000);
+    }, 4800);
     return () => clearInterval(interval);
   }, [isAutoPlay, isHovered, isSectionVisible, previewIdx, total]);
 
@@ -195,14 +298,14 @@ export default function ProjectsSection() {
       </div>
 
       <div className="projects-inner-container">
-        <div className="projects-header">
+        <div className="projects-header" style={{ marginBottom: 34 }}>
           <motion.span
             className="portfolio-kicker"
             initial={{ opacity: 0, y: 14 }}
             animate={isSectionVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
             transition={{ duration: 0.8 }}
           >
-            PORTFOLIO
+            PORTFOLIO · {String(allProjectsList.length).padStart(2, '0')} WORKS
           </motion.span>
 
           <motion.div
@@ -222,8 +325,28 @@ export default function ProjectsSection() {
             animate={isSectionVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{ duration: 0.9, delay: 0.2 }}
           >
-            A curated collection of real-world brand identities &amp; logos crafted by Bhavesh Vagh.
+            Featured packaging, brochures, exhibition stalls, neon identities &amp; brand logos crafted by Bhavesh Vagh.
           </motion.p>
+
+          {/* Compact Filter Pills */}
+          <div className="projects-filter-tabs" role="tablist" aria-label="Filter projects">
+            {FILTERS.map((f) => {
+              const isSelected = activeFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  className={`proj-filter-pill ${isSelected ? 'is-active' : ''}`}
+                  onClick={() => handleFilterChange(f.id)}
+                >
+                  <span>{f.label}</span>
+                  <small>{String(f.count).padStart(2, '0')}</small>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div
@@ -247,7 +370,7 @@ export default function ProjectsSection() {
               let rotY = 0;
               let zIndex = 5;
               let targetOpacity = 0.72;
-              const cardDelay = isMiddle ? 0.25 : isLeft ? 0.08 : 0.42;
+              const cardDelay = isMiddle ? 0.2 : isLeft ? 0.08 : 0.34;
 
               if (isMiddle) {
                 xPos = 0;
@@ -273,9 +396,11 @@ export default function ProjectsSection() {
                 scale = 0.6;
               }
 
+              const indexStr = `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+
               return (
                 <motion.div
-                  key={project.id}
+                  key={`${activeFilter}-${project.id}`}
                   className={`coverflow-card ${isMiddle ? 'card-center-big' : 'card-side-back'}`}
                   onClick={() => {
                     if (isLeft) prevProject();
@@ -305,7 +430,7 @@ export default function ProjectsSection() {
                         }
                   }
                   transition={{
-                    duration: 1.35,
+                    duration: 1.05,
                     delay: isSectionVisible ? cardDelay : 0,
                     ease: [0.16, 1, 0.3, 1],
                   }}
@@ -325,7 +450,7 @@ export default function ProjectsSection() {
                     <div className="frame-side-tab tab-right" />
 
                     <div className="card-top-index-pill">
-                      <span>{project.indexStr}</span>
+                      <span>{indexStr}</span>
                     </div>
 
                     <div className="card-inner-canvas">
@@ -337,7 +462,7 @@ export default function ProjectsSection() {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          padding: 14,
+                          padding: project.fit === 'cover' ? 0 : 12,
                         }}
                       >
                         <img
@@ -346,11 +471,14 @@ export default function ProjectsSection() {
                           style={{
                             width: '100%',
                             height: '100%',
-                            objectFit: 'contain',
+                            objectFit: project.fit === 'cover' ? 'cover' : 'contain',
                             display: 'block',
                           }}
                           draggable={false}
                         />
+                        {project.featured && (
+                          <span className="card-featured-badge">FEATURED</span>
+                        )}
                       </div>
 
                       <div className="card-meta-wrap">
@@ -528,7 +656,7 @@ export default function ProjectsSection() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  padding: 24,
+                  padding: 18,
                   overflow: 'hidden',
                 }}
               >
@@ -586,7 +714,7 @@ export default function ProjectsSection() {
 
               <div style={{ padding: '0 6px 4px', color: '#f7efff' }}>
                 <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, color: '#f472b6' }}>
-                  {activePreview.indexStr} · {activePreview.category.toUpperCase()}
+                  {String(previewIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} · {activePreview.category.toUpperCase()}
                 </span>
                 <h3 style={{ margin: '4px 0', fontSize: 22, fontFamily: 'Space Grotesk, sans-serif' }}>
                   {activePreview.title}

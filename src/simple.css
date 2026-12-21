@@ -1946,8 +1946,17 @@
   }
 
   .sp-work-stage {
-    height: calc(100dvh - 156px);
+    height: calc(100dvh - 152px);
+    max-height: calc(100dvh - 152px);
     min-height: 440px;
+  }
+
+  .sp-proj-media {
+    min-height: 112px;
+  }
+
+  .sp-proj-meta {
+    padding: 7px 10px 8px;
   }
 
   .skp-deck-shell {

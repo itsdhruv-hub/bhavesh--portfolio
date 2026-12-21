@@ -1,20 +1,20 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import bhaveshLogo from './assets/iamges/Pirate Skull BHAVESH Logo (1).png';
-import projPurpleGecko from './assets/iamges/IMAGES/image.png';
-import projJisara from './assets/iamges/IMAGES/image copy.png';
-import projVB from './assets/iamges/IMAGES/image copy 2.png';
-import projGanesh from './assets/iamges/IMAGES/image copy 3.png';
-import projMarwadi from './assets/iamges/IMAGES/image copy 4.png';
+import projAnimalPro from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.51.35 PM.jpeg';
+import projSamratGold from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.50.06 PM (1).jpeg';
+import projFunEnza from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.50.06 PM.jpeg';
+import projWesternBooth from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.50.07 PM.jpeg';
+import projDextroDelight from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.50.07 PM (1).jpeg';
 import './preloader.css';
 
 const PRELOAD_IMAGES = [
   bhaveshLogo,
-  projPurpleGecko,
-  projJisara,
-  projVB,
-  projGanesh,
-  projMarwadi,
+  projAnimalPro,
+  projSamratGold,
+  projFunEnza,
+  projWesternBooth,
+  projDextroDelight,
 ];
 
 function getStatusMessage(progress) {
