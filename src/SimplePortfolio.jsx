@@ -45,19 +45,14 @@ const EXPERIENCE_LIST = [
 
 const EDUCATION_LIST = [
   {
-    title: 'B.Sc. in Computer Science',
-    org: 'Maharaja College, Indore',
-    period: '2018 – 2021',
-  },
-  {
-    title: 'UI/UX Design Certification',
-    org: 'Google UX Design',
-    period: '2022',
-  },
-  {
-    title: 'Advanced Graphic Design',
-    org: 'Adobe Certified Professional',
+    title: 'B.Com (Dropout)',
+    org: 'MSU — Maharaja Sayajirao University',
     period: '2021',
+  },
+  {
+    title: '10th – 12th Pass',
+    org: 'Nutan Vidhyalaya (Gujarati Med.)',
+    period: '2020',
   },
 ];
 
