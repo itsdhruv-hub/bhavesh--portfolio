@@ -10,7 +10,6 @@ import {
   X,
   Sparkles,
 } from 'lucide-react';
-import SelectedProjectsSection from './SelectedProjectsSection';
 import SkillsSection from './SkillsSection';
 import ContactSection from './ContactSection';
 import heroBannerImg from './assets/iamges/image copy 3.png';
@@ -22,9 +21,8 @@ import './simple.css';
 const SLIDES = [
   { id: 'home', num: '01', label: 'Home' },
   { id: 'about', num: '02', label: 'About' },
-  { id: 'work', num: '03', label: 'Work' },
-  { id: 'skills', num: '04', label: 'Skills' },
-  { id: 'contact', num: '05', label: 'Contact' },
+  { id: 'skills', num: '03', label: 'Skills & Projects' },
+  { id: 'contact', num: '04', label: 'Contact' },
 ];
 
 const EXPERIENCE_LIST = [
@@ -522,20 +520,17 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
           </div>
         </section>
 
-        {/* SLIDE 03: SELECTED PROJECTS (Asymmetric Mosaic Gallery) */}
-        <SelectedProjectsSection
+        {/* SLIDE 03: SKILLS & PROJECTS */}
+        <SkillsSection
           stateClass={getSlideStateClass(2)}
           isActive={activeSlide === 2}
           onPreviewChange={setIsLightboxOpen}
         />
 
-        {/* SLIDE 04: SKILLS & EXPERTISE */}
-        <SkillsSection stateClass={getSlideStateClass(3)} isActive={activeSlide === 3} />
-
-        {/* SLIDE 05: CONTACT */}
+        {/* SLIDE 04: CONTACT */}
         <ContactSection
-          stateClass={getSlideStateClass(4)}
-          isActive={activeSlide === 4}
+          stateClass={getSlideStateClass(3)}
+          isActive={activeSlide === 3}
           onSwitchToAnimated={onSwitchToAnimated}
         />
       </div>

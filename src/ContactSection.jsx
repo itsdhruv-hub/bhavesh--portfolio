@@ -102,7 +102,7 @@ export default function ContactSection({ stateClass = '', isActive = true, onSwi
         <header className="ct-hero-row">
           <div className="ct-hero-left">
             <div className="ct-kicker-row">
-              <span className="ct-kicker">05 / CONTACT</span>
+              <span className="ct-kicker">04 / CONTACT</span>
               <span className="ct-live-pill">
                 <i /> Available for Projects
               </span>

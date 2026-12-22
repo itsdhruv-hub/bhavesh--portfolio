@@ -175,8 +175,8 @@
 
 .skp-panel {
   position: relative;
-  flex: 0.62 1 0;
-  min-width: 48px;
+  flex: 0.56 1 0;
+  min-width: 44px;
   border-radius: 22px;
   overflow: hidden;
   cursor: pointer;
@@ -273,6 +273,46 @@
     linear-gradient(180deg, rgba(12, 18, 28, 0.44) 0%, transparent 30%, rgba(12, 18, 28, 0.25) 55%, rgba(10, 15, 24, 0.9) 100%);
   pointer-events: none;
   z-index: 2;
+}
+
+.skp-scrim.is-soft-scrim {
+  background:
+    linear-gradient(180deg, rgba(12, 18, 28, 0.08) 0%, transparent 24%, transparent 62%, rgba(12, 18, 28, 0.88) 100%);
+}
+
+.skp-open-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skp-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 28, 43, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+  color: #111c2b;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.skp-expand-btn:hover {
+  background: #111c2b;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.skp-open-num.is-dark-num {
+  color: rgba(17, 28, 43, 0.85);
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.65);
 }
 
 .skp-open-top {
@@ -372,11 +412,164 @@
   overflow: hidden;
 }
 
-.skp-vis-photo img {
+.skp-vis-photo.is-contained {
+  padding: 58px 20px 136px;
+}
+
+.skp-photo-cover {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.skp-photo-contain {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+}
+
+.skp-vis-realvideo {
+  width: 100%;
+  height: 100%;
+  background: #080c14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.skp-real-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.skp-scrim.is-video-scrim {
+  background:
+    linear-gradient(180deg, rgba(8, 12, 20, 0.36) 0%, transparent 22%, transparent 60%, rgba(8, 12, 20, 0.9) 100%);
+}
+
+.skp-lb-video {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+  background: #000000;
+}
+
+/* Fullscreen Lightbox for Skills & Projects photo panels */
+.skp-lb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 350;
+  background: rgba(10, 16, 26, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 4vw, 38px);
+}
+
+.skp-lb-panel {
+  position: relative;
+  width: min(980px, 100%);
+  max-height: 90dvh;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 14px 14px 18px;
+  box-shadow: 0 38px 90px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skp-lb-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(14, 24, 38, 0.8);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.skp-lb-close:hover {
+  background: #b87826;
+  transform: scale(1.08) rotate(90deg);
+}
+
+.skp-lb-media {
+  width: 100%;
+  height: min(64dvh, 560px);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.skp-lb-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.skp-lb-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 6px;
+}
+
+.skp-lb-kicker {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #b87826;
+  margin-bottom: 3px;
+}
+
+.skp-lb-meta h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 800;
+  color: #142334;
+  margin: 0;
+}
+
+.skp-lb-meta p {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.84rem;
+  color: #5c5650;
+  margin: 3px 0 0;
+  max-width: 680px;
+}
+
+.skp-lb-hint {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #8a7f74;
+  white-space: nowrap;
 }
 
 /* Visiting Card Visual */
@@ -897,6 +1090,22 @@
   .skp-open-bottom p {
     font-size: 0.78rem;
     margin-bottom: 10px;
+  }
+
+  .skp-vis-photo.is-contained {
+    padding: 46px 12px 108px;
+  }
+
+  .skp-expand-btn span {
+    display: none;
+  }
+
+  .skp-expand-btn {
+    padding: 6px;
+  }
+
+  .skp-lb-hint {
+    display: none;
   }
 
   .skp-vis-video,

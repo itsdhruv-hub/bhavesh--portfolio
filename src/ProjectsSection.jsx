@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronLeft,
@@ -13,25 +14,44 @@ import {
   BookOpen,
   Building2,
   Share2,
+  CreditCard,
+  FileText,
+  Image as ImageIcon,
+  PlayCircle,
+  Film,
+  Layers,
   Play,
   Pause,
+  Volume2,
+  VolumeX,
   X,
   Expand,
 } from 'lucide-react';
 
-// 5 New Featured Main Projects
+// Featured & Print Projects
 import projAnimalPro from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.51.35 PM.jpeg';
 import projSamratGold from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.50.06 PM (1).jpeg';
 import projFunEnza from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.50.06 PM.jpeg';
 import projWesternBooth from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.50.07 PM.jpeg';
 import projDextroDelight from './assets/iamges/IMAGES/WhatsApp Image 2026-12-20 at 7.50.07 PM (1).jpeg';
 
-// 5 Brand Identity & Logo Projects
+// Newest Print, Stationery & Poster Projects
+import projDrikonCard from './assets/iamges/WhatsApp Image 2026-12-21 at 10.57.40 PM.jpeg';
+import projDrikonLetterhead from './assets/iamges/image copy 9.png';
+import projDextroPoster from './assets/iamges/WhatsApp Image 2026-12-21 at 11.03.00 PM.jpeg';
+
+// Brand Identity & Logo Projects
+import projLogoCollage from './assets/iamges/image copy 7.png';
 import projPurpleGecko from './assets/iamges/IMAGES/image.png';
 import projJisara from './assets/iamges/IMAGES/image copy.png';
 import projMarwadi from './assets/iamges/IMAGES/image copy 4.png';
 import projVB from './assets/iamges/IMAGES/image copy 2.png';
 import projGanesh from './assets/iamges/IMAGES/image copy 3.png';
+
+// Real Video, AI & Motion Graphics Projects
+import videoEditingVid from './assets/iamges/video editing.mp4';
+import aiVideoVid from './assets/iamges/ai.mp4';
+import motionGraphicsVid from './assets/iamges/motion .mp4';
 
 import './projects.css';
 
@@ -65,12 +85,14 @@ function GemstoneCorner({ position = 'tl' }) {
   );
 }
 
-// All 10 Real Final Projects from src/assets/iamges/IMAGES/
+// All 17 Real Final Projects (Designs, Print, Logos & Real Videos)
 const allProjectsList = [
+  // --- Featured & Print Designs (8) ---
   {
     id: 'animal-pro',
-    group: 'featured',
+    group: 'designs',
     featured: true,
+    type: 'image',
     category: 'Packaging & Key Visual',
     catIcon: Zap,
     title: 'Animal Pro',
@@ -80,9 +102,52 @@ const allProjectsList = [
     fit: 'cover',
   },
   {
-    id: 'samrat-gold',
-    group: 'featured',
+    id: 'drikon-card',
+    group: 'designs',
     featured: true,
+    isNew: true,
+    type: 'image',
+    category: 'Visiting Card Design',
+    catIcon: CreditCard,
+    title: 'Drikon Infratech',
+    desc: 'Double-sided executive business card combining crisp corporate hierarchy, service icons & dynamic blue-orange geometry.',
+    image: projDrikonCard,
+    bg: '#ececeb',
+    fit: 'contain',
+  },
+  {
+    id: 'drikon-letterhead',
+    group: 'designs',
+    featured: true,
+    isNew: true,
+    type: 'image',
+    category: 'Letterhead Design',
+    catIcon: FileText,
+    title: 'Drikon Letterhead',
+    desc: 'Official A4 corporate letterhead synced to the Drikon Infratech brand identity with skyline artwork & contact bar.',
+    image: projDrikonLetterhead,
+    bg: '#eef2f7',
+    fit: 'contain',
+  },
+  {
+    id: 'dextro-poster',
+    group: 'designs',
+    featured: true,
+    isNew: true,
+    type: 'image',
+    category: 'Product Poster Design',
+    catIcon: ImageIcon,
+    title: 'Dextro Delight BHT',
+    desc: 'High-impact 25kg product campaign poster pairing bold typography, purity badges & realistic kraft bag mockup.',
+    image: projDextroPoster,
+    bg: '#1c441c',
+    fit: 'contain',
+  },
+  {
+    id: 'samrat-gold',
+    group: 'designs',
+    featured: true,
+    type: 'image',
     category: 'Brochure & Catalogue',
     catIcon: BookOpen,
     title: 'Samrat Gold',
@@ -92,21 +157,10 @@ const allProjectsList = [
     fit: 'contain',
   },
   {
-    id: 'funenza',
-    group: 'featured',
-    featured: true,
-    category: 'Brand Identity',
-    catIcon: Sparkles,
-    title: 'FunEnza',
-    desc: 'Vibrant electric-neon wordmark and geometric triangle crest (“Let’s Play Big”) styled on dark brick.',
-    image: projFunEnza,
-    bg: '#16181c',
-    fit: 'cover',
-  },
-  {
     id: 'western-booth',
-    group: 'featured',
+    group: 'designs',
     featured: true,
+    type: 'image',
     category: 'Exhibition Booth 3D',
     catIcon: Building2,
     title: 'Western Electrotrans',
@@ -117,8 +171,9 @@ const allProjectsList = [
   },
   {
     id: 'dextro-delight',
-    group: 'featured',
+    group: 'designs',
     featured: true,
+    type: 'image',
     category: 'Social & Packaging',
     catIcon: Share2,
     title: 'Dextro Delight',
@@ -128,9 +183,80 @@ const allProjectsList = [
     fit: 'contain',
   },
   {
+    id: 'funenza',
+    group: 'designs',
+    featured: true,
+    type: 'image',
+    category: 'Neon Brand Identity',
+    catIcon: Sparkles,
+    title: 'FunEnza',
+    desc: 'Vibrant electric-neon wordmark and geometric triangle crest (“Let’s Play Big”) styled on dark brick.',
+    image: projFunEnza,
+    bg: '#16181c',
+    fit: 'cover',
+  },
+
+  // --- Videos, AI & Motion Graphics (3) ---
+  {
+    id: 'video-editing',
+    group: 'videos',
+    featured: true,
+    isNew: true,
+    type: 'video',
+    category: 'Video Editing',
+    catIcon: PlayCircle,
+    title: 'Video Editing Showcase',
+    desc: 'Rhythmic cuts, cinematic color grading & dynamic sound pacing built for high-retention brand reels and promos.',
+    videoSrc: videoEditingVid,
+    bg: '#080c14',
+  },
+  {
+    id: 'ai-videos',
+    group: 'videos',
+    featured: true,
+    isNew: true,
+    type: 'video',
+    category: 'AI Video Production',
+    catIcon: Sparkles,
+    title: 'AI Video Commercial',
+    desc: 'Next-gen generative AI storytelling blending art direction, visual consistency & cinematic motion workflows.',
+    videoSrc: aiVideoVid,
+    bg: '#0d0818',
+  },
+  {
+    id: 'motion-graphics',
+    group: 'videos',
+    featured: true,
+    isNew: true,
+    type: 'video',
+    category: 'Motion Graphics',
+    catIcon: Film,
+    title: 'Motion Graphics Reel',
+    desc: 'Fluid kinetic typography, logo stingers & animated visual systems bringing static brands to life.',
+    videoSrc: motionGraphicsVid,
+    bg: '#08121e',
+  },
+
+  // --- Brand Identity & Logos (6) ---
+  {
+    id: 'logo-collection',
+    group: 'logos',
+    featured: false,
+    isNew: true,
+    type: 'image',
+    category: 'Logo Collection',
+    catIcon: Layers,
+    title: 'Brand Logo Showcase',
+    desc: 'Curated identity sheet featuring Shree Ganesh, FunEnza, Purple Gecko, Jisara Essence, Marwadi Milan & VB Creative.',
+    image: projLogoCollage,
+    bg: '#f2f2f4',
+    fit: 'contain',
+  },
+  {
     id: 'purple-gecko',
     group: 'logos',
     featured: false,
+    type: 'image',
     category: 'Brand Identity',
     catIcon: Palette,
     title: 'Purple Gecko',
@@ -143,6 +269,7 @@ const allProjectsList = [
     id: 'jisara-essence',
     group: 'logos',
     featured: false,
+    type: 'image',
     category: 'Luxury Monogram',
     catIcon: Award,
     title: 'Jisara Essence',
@@ -155,6 +282,7 @@ const allProjectsList = [
     id: 'marwadi-milan',
     group: 'logos',
     featured: false,
+    type: 'image',
     category: 'Illustrated Brand',
     catIcon: Heart,
     title: 'Marwadi Milan',
@@ -167,6 +295,7 @@ const allProjectsList = [
     id: 'vb-creative',
     group: 'logos',
     featured: false,
+    type: 'image',
     category: 'Mascot Logo',
     catIcon: Sparkles,
     title: 'VB Creative Monogram',
@@ -179,6 +308,7 @@ const allProjectsList = [
     id: 'shree-ganesh',
     group: 'logos',
     featured: false,
+    type: 'image',
     category: 'Devotional Brand',
     catIcon: Flame,
     title: 'Shree Ganesh',
@@ -190,9 +320,10 @@ const allProjectsList = [
 ];
 
 const FILTERS = [
-  { id: 'all', label: 'All Projects', count: allProjectsList.length },
-  { id: 'featured', label: 'Featured', count: 5 },
-  { id: 'logos', label: 'Brand Logos', count: 5 },
+  { id: 'all', label: 'All Works', count: allProjectsList.length },
+  { id: 'designs', label: 'Print & Designs', count: allProjectsList.filter((p) => p.group === 'designs').length },
+  { id: 'videos', label: 'Videos & Motion', count: allProjectsList.filter((p) => p.group === 'videos').length },
+  { id: 'logos', label: 'Brand Logos', count: allProjectsList.filter((p) => p.group === 'logos').length },
 ];
 
 export default function ProjectsSection() {
@@ -200,6 +331,7 @@ export default function ProjectsSection() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
   const [previewIdx, setPreviewIdx] = useState(null);
   const [sideOffset, setSideOffset] = useState(345);
 
@@ -209,6 +341,7 @@ export default function ProjectsSection() {
   }, [activeFilter]);
 
   const total = projectsList.length;
+  const currentProject = projectsList[activeIdx];
 
   useEffect(() => {
     const updateOffset = () => {
@@ -233,7 +366,12 @@ export default function ProjectsSection() {
     setActiveFilter(filterId);
     setActiveIdx(0);
     setPreviewIdx(null);
+    setIsMuted(true);
   };
+
+  useEffect(() => {
+    setIsMuted(true);
+  }, [activeIdx, isSectionVisible, previewIdx]);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -257,12 +395,20 @@ export default function ProjectsSection() {
   }, []);
 
   useEffect(() => {
-    if (!isAutoPlay || isHovered || !isSectionVisible || previewIdx !== null) return undefined;
+    if (
+      !isAutoPlay ||
+      isHovered ||
+      !isSectionVisible ||
+      previewIdx !== null ||
+      currentProject?.type === 'video'
+    ) {
+      return undefined;
+    }
     const interval = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % total);
     }, 4800);
     return () => clearInterval(interval);
-  }, [isAutoPlay, isHovered, isSectionVisible, previewIdx, total]);
+  }, [isAutoPlay, isHovered, isSectionVisible, previewIdx, total, currentProject?.type]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -325,7 +471,7 @@ export default function ProjectsSection() {
             animate={isSectionVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{ duration: 0.9, delay: 0.2 }}
           >
-            Featured packaging, brochures, exhibition stalls, neon identities &amp; brand logos crafted by Bhavesh Vagh.
+            Packaging, print stationery, posters, brand logos, video editing, AI commercials &amp; motion graphics crafted by Bhavesh Vagh.
           </motion.p>
 
           {/* Compact Filter Pills */}
@@ -454,7 +600,7 @@ export default function ProjectsSection() {
                     </div>
 
                     <div className="card-inner-canvas">
-                      {/* Real Project Artwork Frame */}
+                      {/* Real Project Artwork / Video Frame */}
                       <div
                         className="card-screen-wrap"
                         style={{
@@ -462,22 +608,78 @@ export default function ProjectsSection() {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          padding: project.fit === 'cover' ? 0 : 12,
+                          padding: project.type === 'video' || project.fit === 'cover' ? 0 : 12,
                         }}
                       >
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          style={{
-                            width: '100%',
-                            height: '100%',
-                            objectFit: project.fit === 'cover' ? 'cover' : 'contain',
-                            display: 'block',
-                          }}
-                          draggable={false}
-                        />
-                        {project.featured && (
-                          <span className="card-featured-badge">FEATURED</span>
+                        {project.type === 'video' ? (
+                          <>
+                            <video
+                              key={
+                                isMiddle && isSectionVisible && previewIdx === null
+                                  ? `${project.id}-active`
+                                  : `${project.id}-idle`
+                              }
+                              src={project.videoSrc}
+                              muted={isMiddle ? isMuted : true}
+                              autoPlay={isMiddle && isSectionVisible && previewIdx === null}
+                              loop={isMiddle}
+                              playsInline
+                              preload="metadata"
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'contain',
+                                display: 'block',
+                                pointerEvents: 'none',
+                              }}
+                            />
+                            {!isMiddle && (
+                              <div className="card-video-play-overlay" aria-hidden="true">
+                                <span className="card-video-play-ring">
+                                  <Play size={20} fill="currentColor" />
+                                </span>
+                              </div>
+                            )}
+                            <span className="card-video-badge">
+                              <Play size={8} fill="currentColor" /> VIDEO
+                            </span>
+                            {isMiddle && (
+                              <button
+                                type="button"
+                                className="card-mute-btn"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setIsMuted((m) => !m);
+                                }}
+                                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                                title={isMuted ? 'Unmute audio' : 'Mute audio'}
+                              >
+                                {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+                                <span>{isMuted ? 'Sound' : 'Mute'}</span>
+                              </button>
+                            )}
+                          </>
+                        ) : (
+                          <>
+                            <img
+                              src={project.image}
+                              alt={project.title}
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                objectFit: project.fit === 'cover' ? 'cover' : 'contain',
+                                display: 'block',
+                              }}
+                              draggable={false}
+                            />
+                            {project.isNew ? (
+                              <span className="card-new-badge">NEW</span>
+                            ) : (
+                              project.featured && (
+                                <span className="card-featured-badge">FEATURED</span>
+                              )
+                            )}
+                          </>
                         )}
                       </div>
 
@@ -495,14 +697,14 @@ export default function ProjectsSection() {
                             <button
                               type="button"
                               className="circle-act-btn"
-                              aria-label={`Expand ${project.title}`}
+                              aria-label={project.type === 'video' ? `Play ${project.title}` : `Expand ${project.title}`}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setPreviewIdx(idx);
                               }}
                               style={{ cursor: 'pointer' }}
                             >
-                              <Expand size={14} />
+                              {project.type === 'video' ? <Play size={14} /> : <Expand size={14} />}
                             </button>
                           </div>
 
@@ -517,7 +719,7 @@ export default function ProjectsSection() {
                             }}
                             style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
                           >
-                            <span>View Project</span>
+                            <span>{project.type === 'video' ? 'Watch Video' : 'View Project'}</span>
                             <ArrowRight size={15} className="arrow-svg" />
                           </button>
                         </div>
@@ -559,6 +761,10 @@ export default function ProjectsSection() {
               ))}
             </div>
 
+            <span className="carousel-mobile-counter">
+              {String(activeIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            </span>
+
             <button
               className="autoplay-toggle-btn"
               onClick={() => setIsAutoPlay(!isAutoPlay)}
@@ -584,149 +790,99 @@ export default function ProjectsSection() {
         </motion.div>
       </div>
 
-      {/* Fullscreen Lightbox Preview for Real Projects */}
-      <AnimatePresence>
-        {activePreview && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setPreviewIdx(null)}
-            style={{
-              position: 'fixed',
-              inset: 0,
-              zIndex: 900,
-              background: 'rgba(10, 4, 20, 0.88)',
-              backdropFilter: 'blur(16px)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: 20,
-            }}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 12 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                position: 'relative',
-                width: 'min(900px, 100%)',
-                borderRadius: 22,
-                background: '#170926',
-                border: '1px solid rgba(236, 72, 153, 0.45)',
-                boxShadow: '0 32px 80px rgba(0,0,0,0.75)',
-                padding: 16,
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 14,
-              }}
-            >
-              <button
-                type="button"
+      {/* Fullscreen Lightbox Preview for Real Projects & Videos */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activePreview && (
+              <motion.div
+                className="proj-lb-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 onClick={() => setPreviewIdx(null)}
-                aria-label="Close preview"
-                style={{
-                  position: 'absolute',
-                  top: 24,
-                  right: 24,
-                  zIndex: 5,
-                  width: 38,
-                  height: 38,
-                  borderRadius: '50%',
-                  border: '1px solid rgba(255,255,255,0.28)',
-                  background: 'rgba(16,6,28,0.8)',
-                  color: '#ffffff',
-                  display: 'grid',
-                  placeItems: 'center',
-                  cursor: 'pointer',
-                }}
+                role="dialog"
+                aria-modal="true"
+                aria-label={activePreview.title}
               >
-                <X size={18} />
-              </button>
-
-              <div
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  height: 'min(62vh, 520px)',
-                  borderRadius: 14,
-                  background: activePreview.bg,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: 18,
-                  overflow: 'hidden',
-                }}
-              >
-                <img
-                  src={activePreview.image}
-                  alt={activePreview.title}
-                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                />
-
-                <button
-                  type="button"
-                  onClick={() => setPreviewIdx((p) => (p - 1 + total) % total)}
-                  aria-label="Previous project"
-                  style={{
-                    position: 'absolute',
-                    left: 12,
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    width: 40,
-                    height: 40,
-                    borderRadius: '50%',
-                    border: '1px solid rgba(236,72,153,0.45)',
-                    background: 'rgba(16,6,28,0.78)',
-                    color: '#ffffff',
-                    display: 'grid',
-                    placeItems: 'center',
-                    cursor: 'pointer',
-                  }}
+                <motion.div
+                  className="proj-lb-panel"
+                  initial={{ opacity: 0, scale: 0.92, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.94, y: 12 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  <ChevronLeft size={19} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPreviewIdx((p) => (p + 1) % total)}
-                  aria-label="Next project"
-                  style={{
-                    position: 'absolute',
-                    right: 12,
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    width: 40,
-                    height: 40,
-                    borderRadius: '50%',
-                    border: '1px solid rgba(236,72,153,0.45)',
-                    background: 'rgba(16,6,28,0.78)',
-                    color: '#ffffff',
-                    display: 'grid',
-                    placeItems: 'center',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <ChevronRight size={19} />
-                </button>
-              </div>
+                  <button
+                    type="button"
+                    className="proj-lb-close"
+                    onClick={() => setPreviewIdx(null)}
+                    aria-label="Close preview"
+                  >
+                    <X size={18} />
+                  </button>
 
-              <div style={{ padding: '0 6px 4px', color: '#f7efff' }}>
-                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, color: '#f472b6' }}>
-                  {String(previewIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} · {activePreview.category.toUpperCase()}
-                </span>
-                <h3 style={{ margin: '4px 0', fontSize: 22, fontFamily: 'Space Grotesk, sans-serif' }}>
-                  {activePreview.title}
-                </h3>
-                <p style={{ margin: 0, fontSize: 13.5, color: '#c4b5cc', lineHeight: 1.55 }}>
-                  {activePreview.desc}
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
+                  <div
+                    className={`proj-lb-media ${activePreview.type === 'video' ? 'is-video-media' : ''}`}
+                    style={{ background: activePreview.bg }}
+                  >
+                    {activePreview.type === 'video' ? (
+                      <video
+                        key={activePreview.id}
+                        src={activePreview.videoSrc}
+                        controls
+                        autoPlay
+                        playsInline
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'contain',
+                          display: 'block',
+                        }}
+                      />
+                    ) : (
+                      <img
+                        src={activePreview.image}
+                        alt={activePreview.title}
+                        style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                      />
+                    )}
+
+                    <button
+                      type="button"
+                      className="proj-lb-arrow is-left"
+                      onClick={() => setPreviewIdx((p) => (p - 1 + total) % total)}
+                      aria-label="Previous project"
+                    >
+                      <ChevronLeft size={19} />
+                    </button>
+                    <button
+                      type="button"
+                      className="proj-lb-arrow is-right"
+                      onClick={() => setPreviewIdx((p) => (p + 1) % total)}
+                      aria-label="Next project"
+                    >
+                      <ChevronRight size={19} />
+                    </button>
+                  </div>
+
+                  <div style={{ padding: '0 6px 4px', color: '#f7efff' }}>
+                    <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 11, fontWeight: 800, fontVariantNumeric: 'tabular-nums', letterSpacing: 1.8, color: '#f472b6' }}>
+                      {String(previewIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} · {activePreview.category.toUpperCase()}
+                    </span>
+                    <h3 style={{ margin: '4px 0', fontSize: 22, fontFamily: 'Space Grotesk, sans-serif' }}>
+                      {activePreview.title}
+                    </h3>
+                    <p style={{ margin: 0, fontSize: 13.5, color: '#c4b5cc', lineHeight: 1.55 }}>
+                      {activePreview.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

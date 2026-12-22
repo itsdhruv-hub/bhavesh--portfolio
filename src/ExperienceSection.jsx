@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PenTool, BookOpen, Clapperboard, Layout, Package, Sparkles, ArrowRight, ChevronUp, ChevronDown } from 'lucide-react';
 import bgSkills from './assets/iamges/image copy.png';
-import screenContent from './assets/iamges/bhavesh-screen-content.png';
+import screenContent from './assets/iamges/image copy 6.png';
 import './experience.css';
 
 // 6 Core Creative Skills for Bhavesh Vagh
