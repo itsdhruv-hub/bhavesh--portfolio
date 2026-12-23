@@ -29,7 +29,7 @@ const EXPERIENCE_LIST = [
   {
     role: 'Graphic Designer',
     org: 'Branding, Print, Packaging & Motion',
-    period: '3+ Years Experience',
+    period: '3+ Years · Active Role',
   },
   {
     role: 'CNC Machine Operator',
@@ -39,7 +39,7 @@ const EXPERIENCE_LIST = [
   {
     role: 'Amazon Profile Handler',
     org: 'Listings, Visuals & Storefront Management',
-    period: 'Active Role',
+    period: 'Previous Role',
   },
 ];
 
